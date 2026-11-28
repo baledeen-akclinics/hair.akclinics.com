@@ -11,15 +11,6 @@ class Landing extends BaseController
     protected $helpers = ['url', 'form'];
 
     /**
-     * Post-submit thank-you page.
-     * URL: /thank-you?back=/landing/hair-transplant/ak-clinics
-     */
-    public function thankYou(): string
-    {
-        return view('landing/thank-you');
-    }
-
-    /**
      * Brand homepage / campaign page.
      * URLs:
      *   /
@@ -65,7 +56,7 @@ class Landing extends BaseController
 
     /**
      * Post-lead thank you page.
-     * GET /thank-you
+     * GET /thank-you?back=/landing/hair-transplant/ak-clinics
      */
     public function thankYou(): string
     {
@@ -75,7 +66,9 @@ class Landing extends BaseController
         if ($back !== '') {
             // Only allow internal relative landing paths
             $back = '/' . ltrim($back, '/');
-            if (preg_match('#^/(landing/)?hair-transplant/(delhi|bangalore|ludhiana)/(candidacy|cost|outstation)/?$#', $back)
+            if (
+                preg_match('#^/(landing/)?hair-transplant/ak-clinics/?$#', $back)
+                || preg_match('#^/(landing/)?hair-transplant/(delhi|bangalore|ludhiana)/(candidacy|cost|outstation)/?$#', $back)
                 || preg_match('#^/(landing/)?(hair-transplant|hair-transplant-cost|hair-transplant-candidacy|hair-transplant-city-cost|hair-transplant-outstation|hair-treatments|laser-hair-removal)/(delhi|bangalore|ludhiana)/?$#', $back)
             ) {
                 $backUrl = site_url(ltrim($back, '/'));

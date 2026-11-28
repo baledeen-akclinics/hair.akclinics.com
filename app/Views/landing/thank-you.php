@@ -17,15 +17,7 @@
   <div class="wrap">
     <h1>Thank you</h1>
     <p>Your request has been submitted. Our team will contact you shortly.</p>
-    <a class="btn" id="backLink" href="/">Back to page</a>
+    <a class="btn" href="<?= esc($back_url ?? site_url('/')) ?>">Back to page</a>
   </div>
-  <script>
-    (function () {
-      var params = new URLSearchParams(window.location.search);
-      var back = params.get('back') || '/';
-      if (back.charAt(0) !== '/') back = '/';
-      document.getElementById('backLink').href = back;
-    })();
-  </script>
 </body>
 </html>
