@@ -74,17 +74,25 @@
 
   function buildPayload($form, formId) {
     var cfg = window.AK_LANDING || {};
+    var cityVal = $form.find('[name="cliniccity"], [name="city"]').val() || cfg.city || '';
     var data = {
       name: $form.find('[name="name"]').val() || '',
       mobile: $form.find('[name="mobile_no"], [name="mobile"]').val() || '',
       email: $form.find('[name="email"]').val() || '',
-      city: $form.find('[name="cliniccity"], [name="city"]').val() || cfg.city || '',
+      city: cityVal,
       form_id: formId,
       page_type: cfg.pageType,
       location_slug: cfg.locationSlug,
       norwood_stage: $form.find('[name="norwood_stage"]').val() || '',
-      contact_consent: $form.find('[name="contact_consent"]').is(':checked') ? '1' : ''
+      contact_consent: $form.find('[name="contact_consent"]').is(':checked')
     };
+
+    // Brand page: when location_slug is "all", use selected clinic city if available
+    if ((!data.location_slug || data.location_slug === 'all') && cityVal) {
+      var map = { delhi: 'delhi', bangalore: 'bangalore', bengaluru: 'bangalore', ludhiana: 'ludhiana' };
+      var key = String(cityVal).toLowerCase();
+      if (map[key]) data.location_slug = map[key];
+    }
 
     var attr = attributionPayload();
     Object.keys(attr).forEach(function (key) {
@@ -109,16 +117,18 @@
     window.alert(msg);
   }
 
-  function thanksRedirectUrl() {
+  function thanksRedirectUrl(serverThanksUrl) {
+    if (serverThanksUrl) return serverThanksUrl;
+
     var cfg = window.AK_LANDING || {};
     var base = cfg.thanksUrl;
     if (!base) return '';
     var sep = base.indexOf('?') >= 0 ? '&' : '?';
-    return base + sep + 'back=' + encodeURIComponent(window.location.pathname || '');
+    return base + sep + 'back=' + encodeURIComponent(window.location.pathname || '/');
   }
 
-  function redirectToThankYou() {
-    var url = thanksRedirectUrl();
+  function redirectToThankYou(serverThanksUrl) {
+    var url = thanksRedirectUrl(serverThanksUrl);
     if (!url) return false;
 
     if (typeof gtag_report_conversion === 'function') {
@@ -133,31 +143,18 @@
   }
 
   function handleSuccess(res, $form) {
-    var msg = SUCCESS_MSG;
-    var cfg = window.AK_LANDING || {};
     $form.find('button[type="submit"]').prop('disabled', true);
 
-    if (redirectToThankYou()) {
+    if (redirectToThankYou(res && res.thanks_url)) {
       return;
     }
 
-    // Fallback if thanks URL is not configured
     var msg = SUCCESS_MSG;
     if (typeof gtag_report_conversion === 'function') {
       try { gtag_report_conversion(); } catch (e) { /* ignore */ }
     }
     if (typeof gtag === 'function') {
       try { gtag('event', 'lead_submission'); } catch (e) { /* ignore */ }
-    }
-
-    var thanks = (res && res.thanks_url) || cfg.thanksUrl || '';
-    if (thanks) {
-      var backPath = window.location.pathname + window.location.search;
-      if (thanks.indexOf('back=') === -1) {
-        thanks += (thanks.indexOf('?') >= 0 ? '&' : '?') + 'back=' + encodeURIComponent(backPath);
-      }
-      window.location = thanks;
-      return;
     }
 
     var $note = $form.siblings('#sendlead-show').first();
@@ -218,7 +215,6 @@
     });
   }
 
-  /** Manual validation used when jquery.validate is missing, or as a full-form highlighter. */
   function validateLeadForm($form) {
     clearFormHighlights($form);
 
@@ -275,10 +271,13 @@
   $(function () {
     ensureErrorStyles();
 
-    // Clear highlight as the user fixes a field
-    $(document).on('input change', '#lead_otp .input, #lead_otp select, #lead_otp [name="contact_consent"], #calcForm .input, #calcForm select, #calcForm [name="contact_consent"]', function () {
-      markValid(this);
-    });
+    $(document).on(
+      'input change',
+      '#lead_otp .input, #lead_otp select, #lead_otp [name="contact_consent"], #calcForm .input, #calcForm select, #calcForm [name="contact_consent"]',
+      function () {
+        markValid(this);
+      }
+    );
 
     if ($('#lead_otp').length && $.fn.validate) {
       var rules = {
@@ -296,7 +295,7 @@
 
       if ($('#lead_otp').find('[name="contact_consent"]').length) {
         rules.contact_consent = { required: true };
-        messages.contact_consent = 'Please agree to be contacted to continue';
+        messages.contact_consent = 'Contact consent is required.';
       }
 
       $('#lead_otp').validate({
@@ -306,11 +305,8 @@
         messages: messages,
         errorPlacement: function (error, element) {
           if (element.attr('name') === 'contact_consent') {
-            var $slot = element.closest('form').find('#contact_consent-error');
-            if ($slot.length) {
-              $slot.text(error.text()).show();
-              return;
-            }
+            setConsentMessage(element, error.text());
+            return;
           }
           error.insertAfter(element);
         },
@@ -339,7 +335,7 @@
       });
     }
 
-    // calcForm is handled by landing-calculator.js (multi-step modal)
+    // calcForm is handled by landing-calculator.js when present
     if ($('#calcForm').length && !document.querySelector('script[src*="landing-calculator"]')) {
       $('#calcForm').on('submit', function (e) {
         e.preventDefault();
@@ -349,26 +345,19 @@
           showMessage(check.message, true);
           return;
         }
-        if ($form.find('[name="contact_consent"]').length && !$form.find('[name="contact_consent"]').is(':checked')) {
-          showMessage('Please agree to be contacted to continue.', true);
-          return;
-        }
-        if ($form.find('[name="contact_consent"]').length && !$form.find('[name="contact_consent"]').is(':checked')) {
-          showMessage('Please agree to be contacted to continue.', true);
-          return;
-        }
         submitLead($form, 'calcForm');
       });
     }
 
-    // Expose helpers for landing-calculator.js
     window.AK_FORM_ERRORS = {
       fieldErrorClass: FIELD_ERROR,
       ensureErrorStyles: ensureErrorStyles,
       markInvalid: markInvalid,
       markValid: markValid,
       clearFormHighlights: clearFormHighlights,
-      setConsentMessage: setConsentMessage
+      setConsentMessage: setConsentMessage,
+      validateLeadForm: validateLeadForm,
+      submitLead: submitLead
     };
   });
 })(window, document, window.jQuery);

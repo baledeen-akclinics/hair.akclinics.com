@@ -5,7 +5,7 @@ use CodeIgniter\Router\RouteCollection;
 /** @var RouteCollection $routes */
 
 /*
- * Main brand page (GS_BRAND_Defence) — homepage of hair.akclinics.com
+ * Brand homepage — do not redirect to akclinics.com
  *   /
  *   /landing/hair-transplant/ak-clinics
  * Optional: ?city=ludhiana|delhi|bangalore
@@ -15,8 +15,6 @@ $routes->get('landing/hair-transplant/ak-clinics', 'Landing::brand');
 $routes->get('landing/hair-transplant/ak-clinics/', 'Landing::brand');
 $routes->get('hair-transplant/ak-clinics', 'Landing::brand');
 $routes->get('hair-transplant/ak-clinics/', 'Landing::brand');
-$routes->get('thank-you', 'Landing::thankYou');
-$routes->get('thank-you/', 'Landing::thankYou');
 
 $pageTypes = 'hair-transplant|hair-transplant-cost|hair-treatments|laser-hair-removal';
 $locations = 'delhi|bangalore|ludhiana';

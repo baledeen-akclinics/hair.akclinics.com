@@ -28,7 +28,7 @@ class LandingContext
     }
 
     /**
-     * Brand page (GS_BRAND_Defence): /landing/hair-transplant/ak-clinics
+     * Brand page (GS_BRAND_Defence): / and /landing/hair-transplant/ak-clinics
      *
      * @return array<string, mixed>
      */
@@ -39,9 +39,9 @@ class LandingContext
             $brandCity = '';
         }
 
-        $assetBase = base_url('landing/hair-transplant/');
+        $assetBase      = base_url('landing/hair-transplant/');
         $landingPageUrl = site_url('landing/hair-transplant/ak-clinics');
-        $canonical = 'https://hair.akclinics.com/landing/hair-transplant/ak-clinics';
+        $canonical      = 'https://hair.akclinics.com/landing/hair-transplant/ak-clinics';
 
         $campaignId = env('BRAND_CAMPAIGN_ID');
         if ($campaignId === null || $campaignId === '') {
@@ -56,7 +56,7 @@ class LandingContext
                 'slug' => 'all',
                 'name' => 'India',
             ],
-            'page'                  => [
+            'page' => [
                 'slug'           => 'hair-transplant-brand',
                 'service'        => 'Hair transplant',
                 'form_name_hero' => 'Book Your Consultation',

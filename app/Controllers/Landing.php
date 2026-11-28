@@ -60,13 +60,14 @@ class Landing extends BaseController
      */
     public function thankYou(): string
     {
-        $back = (string) ($this->request->getGet('back') ?? '');
+        $back    = (string) ($this->request->getGet('back') ?? '');
         $backUrl = site_url('/');
 
         if ($back !== '') {
-            // Only allow internal relative landing paths
             $back = '/' . ltrim($back, '/');
-            if (
+            if ($back === '/') {
+                $backUrl = site_url('/');
+            } elseif (
                 preg_match('#^/(landing/)?hair-transplant/ak-clinics/?$#', $back)
                 || preg_match('#^/(landing/)?hair-transplant/(delhi|bangalore|ludhiana)/(candidacy|cost|outstation)/?$#', $back)
                 || preg_match('#^/(landing/)?(hair-transplant|hair-transplant-cost|hair-transplant-candidacy|hair-transplant-city-cost|hair-transplant-outstation|hair-treatments|laser-hair-removal)/(delhi|bangalore|ludhiana)/?$#', $back)
@@ -146,7 +147,7 @@ class Landing extends BaseController
             ? ($context['page']['form_name_calc'] ?? 'Cost Calculator')
             : ($context['page']['form_name_hero'] ?? 'Free Hair Assessment');
 
-        $formCity = trim((string) ($input['city'] ?? $input['cliniccity'] ?? ''));
+        $formCity   = trim((string) ($input['city'] ?? $input['cliniccity'] ?? ''));
         $cityForApi = $formCity !== '' ? $formCity : (string) ($context['city'] ?? '');
 
         $descriptionParts = array_filter([
@@ -194,6 +195,24 @@ class Landing extends BaseController
         $thanksUrl = null;
         if ($result['ok'] && ! empty($context['thanks_url'])) {
             $back = parse_url((string) $context['landing_page'], PHP_URL_PATH) ?: '/landing/hair-transplant/ak-clinics';
+
+            // Prefer the page the user actually submitted from (homepage `/` vs brand URL).
+            $referer = (string) $request->getHeaderLine('Referer');
+            if ($referer !== '') {
+                $refPath = parse_url($referer, PHP_URL_PATH);
+                if (is_string($refPath) && $refPath !== '') {
+                    if ($refPath === '/') {
+                        $back = '/';
+                    } elseif (
+                        preg_match('#^/(landing/)?hair-transplant/ak-clinics/?$#', $refPath)
+                        || preg_match('#^/(landing/)?hair-transplant/(delhi|bangalore|ludhiana)/(candidacy|cost|outstation)/?$#', $refPath)
+                        || preg_match('#^/(landing/)?(hair-transplant|hair-transplant-cost|hair-transplant-candidacy|hair-transplant-city-cost|hair-transplant-outstation|hair-treatments|laser-hair-removal)/(delhi|bangalore|ludhiana)/?$#', $refPath)
+                    ) {
+                        $back = $refPath;
+                    }
+                }
+            }
+
             $thanksUrl = rtrim((string) $context['thanks_url'], '/') . '?back=' . rawurlencode($back);
         }
 

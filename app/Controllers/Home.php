@@ -3,8 +3,8 @@
 namespace App\Controllers;
 
 /**
- * Home is handled by Landing::brand (see Routes.php).
- * Kept for compatibility if anything still references Home::index.
+ * Unused for homepage — `/` is handled by Landing::brand.
+ * Kept only for compatibility.
  */
 class Home extends BaseController
 {
