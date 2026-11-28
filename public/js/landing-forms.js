@@ -8,6 +8,59 @@
   if (!$) return;
 
   var SUCCESS_MSG = 'Thank you! Your request has been submitted. Our team will contact you shortly.';
+  var FIELD_ERROR = 'ak-field-error';
+
+  function ensureErrorStyles() {
+    if (document.getElementById('ak-form-error-styles')) return;
+    var style = document.createElement('style');
+    style.id = 'ak-form-error-styles';
+    style.textContent = [
+      '.' + FIELD_ERROR + '{border-color:#e53935!important;background:#fff5f5!important;box-shadow:0 0 0 2px rgba(229,57,53,.18)!important}',
+      'select.' + FIELD_ERROR + '{color:#b71c1c}',
+      '.consent-label.' + FIELD_ERROR + ',.consent-label.is-invalid{outline:2px solid #e53935;outline-offset:3px;border-radius:8px;background:rgba(229,57,53,.06)!important;padding:6px;margin:-6px;box-shadow:none!important;border:none!important}',
+      '#scaleGrid.' + FIELD_ERROR + '{outline:2px solid #e53935;outline-offset:4px;border-radius:12px}',
+      'form label.error,.contact-consent-error{color:#e53935;font-size:12px;display:block;margin-top:4px;font-weight:500}'
+    ].join('');
+    document.head.appendChild(style);
+  }
+
+  function fieldTarget($el) {
+    if ($el.is('[name="contact_consent"]')) {
+      return $el.closest('.consent-label');
+    }
+    return $el;
+  }
+
+  function markInvalid(element) {
+    var $el = $(element);
+    fieldTarget($el).addClass(FIELD_ERROR);
+    if ($el.is('[name="contact_consent"]')) {
+      $el.closest('.consent-label').addClass('is-invalid');
+    }
+  }
+
+  function markValid(element) {
+    var $el = $(element);
+    fieldTarget($el).removeClass(FIELD_ERROR);
+    if ($el.is('[name="contact_consent"]')) {
+      $el.closest('.consent-label').removeClass('is-invalid');
+      $el.closest('label').next('.contact-consent-error').text('').hide();
+    }
+  }
+
+  function clearFormHighlights($form) {
+    $form.find('.' + FIELD_ERROR).removeClass(FIELD_ERROR);
+    $form.find('.consent-label').removeClass('is-invalid');
+    $form.find('.contact-consent-error').text('').hide();
+  }
+
+  function setConsentMessage($consent, msg) {
+    var $slot = $consent.closest('.consent-label').next('.contact-consent-error');
+    if ($slot.length) {
+      if (msg) $slot.text(msg).show();
+      else $slot.text('').hide();
+    }
+  }
 
   function attributionPayload() {
     if (typeof window.getLeadAttributionForApi === 'function') {
@@ -56,11 +109,40 @@
     window.alert(msg);
   }
 
+  function thanksRedirectUrl() {
+    var cfg = window.AK_LANDING || {};
+    var base = cfg.thanksUrl;
+    if (!base) return '';
+    var sep = base.indexOf('?') >= 0 ? '&' : '?';
+    return base + sep + 'back=' + encodeURIComponent(window.location.pathname || '');
+  }
+
+  function redirectToThankYou() {
+    var url = thanksRedirectUrl();
+    if (!url) return false;
+
+    if (typeof gtag_report_conversion === 'function') {
+      try { gtag_report_conversion(url); } catch (e) { /* ignore */ }
+    }
+    if (typeof gtag === 'function') {
+      try { gtag('event', 'lead_submission'); } catch (e) { /* ignore */ }
+    }
+
+    window.location.href = url;
+    return true;
+  }
+
   function handleSuccess(res, $form) {
     var msg = SUCCESS_MSG;
     var cfg = window.AK_LANDING || {};
     $form.find('button[type="submit"]').prop('disabled', true);
 
+    if (redirectToThankYou()) {
+      return;
+    }
+
+    // Fallback if thanks URL is not configured
+    var msg = SUCCESS_MSG;
     if (typeof gtag_report_conversion === 'function') {
       try { gtag_report_conversion(); } catch (e) { /* ignore */ }
     }
@@ -89,6 +171,7 @@
 
     showMessage(msg, false);
     $form[0].reset();
+    clearFormHighlights($form);
   }
 
   function handleError(xhr) {
@@ -135,7 +218,68 @@
     });
   }
 
+  /** Manual validation used when jquery.validate is missing, or as a full-form highlighter. */
+  function validateLeadForm($form) {
+    clearFormHighlights($form);
+
+    var $name = $form.find('[name="name"]');
+    var $mobile = $form.find('[name="mobile_no"], [name="mobile"]').first();
+    var $email = $form.find('[name="email"]');
+    var $city = $form.find('[name="cliniccity"], [name="city"]').first();
+    var $consent = $form.find('[name="contact_consent"]');
+
+    var name = ($name.val() || '').trim();
+    var mobile = String($mobile.val() || '').replace(/\D/g, '');
+    var email = ($email.val() || '').trim();
+    var city = ($city.val() || '').trim();
+    var firstInvalid = null;
+    var messages = [];
+
+    if (!name) {
+      markInvalid($name[0]);
+      messages.push('Please enter your name');
+      firstInvalid = firstInvalid || $name;
+    }
+    if (!mobile || mobile.length !== 10) {
+      markInvalid($mobile[0]);
+      messages.push('Please enter a valid 10-digit mobile number');
+      firstInvalid = firstInvalid || $mobile;
+    }
+    if (email && !/^[\w.+-]+@([\w-]+\.)+[\w-]{2,}$/.test(email)) {
+      markInvalid($email[0]);
+      messages.push('Please enter a valid email');
+      firstInvalid = firstInvalid || $email;
+    }
+    if ($city.length && !city) {
+      markInvalid($city[0]);
+      messages.push('Please select a clinic location');
+      firstInvalid = firstInvalid || $city;
+    }
+    if ($consent.length && !$consent.is(':checked')) {
+      markInvalid($consent[0]);
+      setConsentMessage($consent, 'Contact consent is required.');
+      messages.push('Contact consent is required.');
+      firstInvalid = firstInvalid || $consent;
+    }
+
+    if (firstInvalid && firstInvalid.length) {
+      firstInvalid.trigger('focus');
+    }
+
+    return {
+      ok: messages.length === 0,
+      message: messages[0] || ''
+    };
+  }
+
   $(function () {
+    ensureErrorStyles();
+
+    // Clear highlight as the user fixes a field
+    $(document).on('input change', '#lead_otp .input, #lead_otp select, #lead_otp [name="contact_consent"], #calcForm .input, #calcForm select, #calcForm [name="contact_consent"]', function () {
+      markValid(this);
+    });
+
     if ($('#lead_otp').length && $.fn.validate) {
       var rules = {
         name: { required: true },
@@ -156,7 +300,7 @@
       }
 
       $('#lead_otp').validate({
-        focusInvalid: false,
+        focusInvalid: true,
         ignore: '',
         rules: rules,
         messages: messages,
@@ -172,14 +316,26 @@
         },
         submitHandler: function (form, event) {
           if (event) event.preventDefault();
-          submitLead($(form), 'lead_otp');
+          var $form = $(form);
+          var check = validateLeadForm($form);
+          if (!check.ok) {
+            showMessage(check.message, true);
+            return false;
+          }
+          submitLead($form, 'lead_otp');
           return false;
         }
       });
     } else if ($('#lead_otp').length) {
       $('#lead_otp').on('submit', function (e) {
         e.preventDefault();
-        submitLead($(this), 'lead_otp');
+        var $form = $(this);
+        var check = validateLeadForm($form);
+        if (!check.ok) {
+          showMessage(check.message, true);
+          return;
+        }
+        submitLead($form, 'lead_otp');
       });
     }
 
@@ -188,10 +344,9 @@
       $('#calcForm').on('submit', function (e) {
         e.preventDefault();
         var $form = $(this);
-        var name = $form.find('[name="name"]').val();
-        var mobile = $form.find('[name="mobile_no"], [name="mobile"]').val();
-        if (!name || !mobile) {
-          showMessage('Please enter your name and phone number.', true);
+        var check = validateLeadForm($form);
+        if (!check.ok) {
+          showMessage(check.message, true);
           return;
         }
         if ($form.find('[name="contact_consent"]').length && !$form.find('[name="contact_consent"]').is(':checked')) {
@@ -201,5 +356,15 @@
         submitLead($form, 'calcForm');
       });
     }
+
+    // Expose helpers for landing-calculator.js
+    window.AK_FORM_ERRORS = {
+      fieldErrorClass: FIELD_ERROR,
+      ensureErrorStyles: ensureErrorStyles,
+      markInvalid: markInvalid,
+      markValid: markValid,
+      clearFormHighlights: clearFormHighlights,
+      setConsentMessage: setConsentMessage
+    };
   });
 })(window, document, window.jQuery);

@@ -24,6 +24,26 @@ $locations = 'delhi|bangalore|ludhiana';
 $routes->post('landing/submit-lead', 'Landing::submitLead');
 $routes->post('submit-lead', 'Landing::submitLead');
 
+$routes->get('thank-you', 'Landing::thankYou');
+$routes->get('thank-you/', 'Landing::thankYou');
+$routes->get('landing/thank-you', 'Landing::thankYou');
+$routes->get('landing/thank-you/', 'Landing::thankYou');
+
+$routes->get("landing/hair-transplant/({$locations})/candidacy", 'Landing::show/hair-transplant-candidacy/$1');
+$routes->get("landing/hair-transplant/({$locations})/candidacy/", 'Landing::show/hair-transplant-candidacy/$1');
+$routes->get("hair-transplant/({$locations})/candidacy", 'Landing::show/hair-transplant-candidacy/$1');
+$routes->get("hair-transplant/({$locations})/candidacy/", 'Landing::show/hair-transplant-candidacy/$1');
+
+$routes->get("landing/hair-transplant/({$locations})/cost", 'Landing::show/hair-transplant-city-cost/$1');
+$routes->get("landing/hair-transplant/({$locations})/cost/", 'Landing::show/hair-transplant-city-cost/$1');
+$routes->get("hair-transplant/({$locations})/cost", 'Landing::show/hair-transplant-city-cost/$1');
+$routes->get("hair-transplant/({$locations})/cost/", 'Landing::show/hair-transplant-city-cost/$1');
+
+$routes->get("landing/hair-transplant/({$locations})/outstation", 'Landing::show/hair-transplant-outstation/$1');
+$routes->get("landing/hair-transplant/({$locations})/outstation/", 'Landing::show/hair-transplant-outstation/$1');
+$routes->get("hair-transplant/({$locations})/outstation", 'Landing::show/hair-transplant-outstation/$1');
+$routes->get("hair-transplant/({$locations})/outstation/", 'Landing::show/hair-transplant-outstation/$1');
+
 $routes->get("({$pageTypes})/({$locations})", 'Landing::show/$1/$2');
 $routes->get("({$pageTypes})/({$locations})/", 'Landing::show/$1/$2');
 

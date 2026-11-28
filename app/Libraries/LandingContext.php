@@ -128,12 +128,27 @@ class LandingContext
         $waMessage = str_replace('{city}', $loc['name'], $page['wa_message']);
         $waCampaign = $loc['name'] . '_' . $page['wa_campaign_suffix'];
         $waUrl = $this->config->waUrlOverrides[$key]
+            ?? ($loc['whatsapp_url'] ?? null)
             ?? 'https://wa.me/' . $loc['whatsapp']
             . '?text=' . rawurlencode($waMessage)
             . '&utm_source=google&utm_medium=cpc&utm_campaign=' . rawurlencode($waCampaign);
 
-        $assetBase = base_url('landing/' . $pageType . '/');
-        $landingPageUrl = site_url($pageType . '/' . $location);
+        $assetPageType = (string) ($page['asset_page_type'] ?? $pageType);
+        $assetBase     = base_url('landing/' . $assetPageType . '/');
+
+        if (! empty($page['public_path'])) {
+            $publicPath = str_replace('{location}', $location, (string) $page['public_path']);
+            $landingPageUrl = site_url($publicPath);
+        } else {
+            $landingPageUrl = site_url($pageType . '/' . $location);
+        }
+
+        $outstation = $this->config->outstationByLocation[$location] ?? [
+            'hero_region'         => $loc['name'],
+            'serving_title'       => 'Serving Patients Near ' . $loc['name'],
+            'clinic_option_label' => $loc['name'],
+            'districts'           => [],
+        ];
 
         return [
             'location'              => $loc,
@@ -155,6 +170,8 @@ class LandingContext
             'clinic_options'        => $this->config->clinicOptions,
             'city'                  => $loc['name'],
             'submit_url'            => site_url('submit-lead'),
+            'thanks_url'            => site_url('thank-you'),
+            'outstation'            => $outstation,
         ];
     }
 }
