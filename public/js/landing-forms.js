@@ -1,6 +1,6 @@
 /**
  * Landing lead forms → CodeIgniter submit-lead (Campaign Leads API).
- * Expects window.AK_LANDING = { submitUrl, pageType, locationSlug, city }
+ * Expects window.AK_LANDING = { submitUrl, pageType, locationSlug, city, thanksUrl? }
  */
 (function (window, document, $) {
   'use strict';
@@ -29,7 +29,8 @@
       form_id: formId,
       page_type: cfg.pageType,
       location_slug: cfg.locationSlug,
-      norwood_stage: $form.find('[name="norwood_stage"]').val() || ''
+      norwood_stage: $form.find('[name="norwood_stage"]').val() || '',
+      contact_consent: $form.find('[name="contact_consent"]').is(':checked') ? '1' : ''
     };
 
     var attr = attributionPayload();
@@ -52,12 +53,12 @@
       });
       return;
     }
-    // Fallback only if SweetAlert failed to load
     window.alert(msg);
   }
 
   function handleSuccess(res, $form) {
     var msg = SUCCESS_MSG;
+    var cfg = window.AK_LANDING || {};
     $form.find('button[type="submit"]').prop('disabled', true);
 
     if (typeof gtag_report_conversion === 'function') {
@@ -65,6 +66,16 @@
     }
     if (typeof gtag === 'function') {
       try { gtag('event', 'lead_submission'); } catch (e) { /* ignore */ }
+    }
+
+    var thanks = (res && res.thanks_url) || cfg.thanksUrl || '';
+    if (thanks) {
+      var backPath = window.location.pathname + window.location.search;
+      if (thanks.indexOf('back=') === -1) {
+        thanks += (thanks.indexOf('?') >= 0 ? '&' : '?') + 'back=' + encodeURIComponent(backPath);
+      }
+      window.location = thanks;
+      return;
     }
 
     var $note = $form.siblings('#sendlead-show').first();
@@ -126,20 +137,38 @@
 
   $(function () {
     if ($('#lead_otp').length && $.fn.validate) {
+      var rules = {
+        name: { required: true },
+        mobile_no: { required: true, minlength: 10, maxlength: 10 },
+        email: { required: false, email: true },
+        cliniccity: { required: true }
+      };
+      var messages = {
+        name: 'Please enter your name',
+        mobile_no: 'Please enter a valid 10-digit mobile number',
+        email: 'Please enter a valid email',
+        cliniccity: 'Please select a clinic location'
+      };
+
+      if ($('#lead_otp').find('[name="contact_consent"]').length) {
+        rules.contact_consent = { required: true };
+        messages.contact_consent = 'Please agree to be contacted to continue';
+      }
+
       $('#lead_otp').validate({
         focusInvalid: false,
         ignore: '',
-        rules: {
-          name: { required: true },
-          mobile_no: { required: true, minlength: 10, maxlength: 10 },
-          email: { required: false, email: true },
-          cliniccity: { required: true }
-        },
-        messages: {
-          name: 'Please enter your name',
-          mobile_no: 'Please enter a valid 10-digit mobile number',
-          email: 'Please enter a valid email',
-          cliniccity: 'Please select a clinic location'
+        rules: rules,
+        messages: messages,
+        errorPlacement: function (error, element) {
+          if (element.attr('name') === 'contact_consent') {
+            var $slot = element.closest('form').find('#contact_consent-error');
+            if ($slot.length) {
+              $slot.text(error.text()).show();
+              return;
+            }
+          }
+          error.insertAfter(element);
         },
         submitHandler: function (form, event) {
           if (event) event.preventDefault();
@@ -163,6 +192,10 @@
         var mobile = $form.find('[name="mobile_no"], [name="mobile"]').val();
         if (!name || !mobile) {
           showMessage('Please enter your name and phone number.', true);
+          return;
+        }
+        if ($form.find('[name="contact_consent"]').length && !$form.find('[name="contact_consent"]').is(':checked')) {
+          showMessage('Please agree to be contacted to continue.', true);
           return;
         }
         submitLead($form, 'calcForm');
