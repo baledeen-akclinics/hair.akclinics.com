@@ -353,6 +353,10 @@
           showMessage('Please agree to be contacted to continue.', true);
           return;
         }
+        if ($form.find('[name="contact_consent"]').length && !$form.find('[name="contact_consent"]').is(':checked')) {
+          showMessage('Please agree to be contacted to continue.', true);
+          return;
+        }
         submitLead($form, 'calcForm');
       });
     }
