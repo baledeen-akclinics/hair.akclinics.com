@@ -11,36 +11,6 @@ class Landing extends BaseController
     protected $helpers = ['url', 'form'];
 
     /**
-     * Post-submit thank-you page.
-     * URL: /thank-you?back=/landing/hair-transplant/ak-clinics
-     */
-    public function thankYou(): string
-    {
-        return view('landing/thank-you');
-    }
-
-    /**
-     * Brand homepage / campaign page.
-     * URLs:
-     *   /
-     *   /landing/hair-transplant/ak-clinics
-     * Optional: ?city=ludhiana|delhi|bangalore
-     */
-    public function brand(): string
-    {
-        $brandCity = strtolower((string) $this->request->getGet('city'));
-        if (! in_array($brandCity, ['ludhiana', 'delhi', 'bangalore'], true)) {
-            $brandCity = '';
-        }
-
-        /** @var LandingContext $ctx */
-        $ctx  = service('landingContext');
-        $data = $ctx->resolveBrand($brandCity);
-
-        return view('landing/brand-ak-clinics', $data);
-    }
-
-    /**
      * Render a location-specific landing page.
      * URL: /landing/{pageType}/{location}
      */
@@ -90,7 +60,7 @@ class Landing extends BaseController
 
     /**
      * AJAX lead submission → Campaign Leads API.
-     * POST /submit-lead
+     * POST /landing/submit-lead
      */
     public function submitLead(): ResponseInterface
     {
@@ -107,14 +77,8 @@ class Landing extends BaseController
         $formId   = (string) ($input['form_id'] ?? 'lead_otp');
 
         /** @var LandingContext $ctx */
-        $ctx = service('landingContext');
-
-        if ($pageType === 'hair-transplant-brand') {
-            $brandCity = in_array($location, ['ludhiana', 'delhi', 'bangalore'], true) ? $location : '';
-            $context   = $ctx->resolveBrand($brandCity);
-        } else {
-            $context = $ctx->resolve($pageType, $location);
-        }
+        $ctx     = service('landingContext');
+        $context = $ctx->resolve($pageType, $location);
 
         if ($context === null) {
             return $this->response->setStatusCode(400)->setJSON([
@@ -150,16 +114,12 @@ class Landing extends BaseController
         $input['contact_consent'] = true;
 
         $formName = $formId === 'calcForm'
-            ? ($context['page']['form_name_calc'] ?? 'Cost Calculator')
-            : ($context['page']['form_name_hero'] ?? 'Free Hair Assessment');
-
-        $formCity = trim((string) ($input['city'] ?? $input['cliniccity'] ?? ''));
-        $cityForApi = $formCity !== '' ? $formCity : (string) ($context['city'] ?? '');
+            ? $context['page']['form_name_calc']
+            : $context['page']['form_name_hero'];
 
         $descriptionParts = array_filter([
-            ($context['service'] ?? 'Hair transplant') . ' enquiry from ' . ($cityForApi !== '' ? $cityForApi : 'website'),
+            $context['service'] . ' enquiry from ' . $context['city'],
             ! empty($input['norwood_stage']) ? 'Norwood stage: ' . $input['norwood_stage'] : null,
-            $pageType === 'hair-transplant-brand' ? 'Brand page lead' : null,
         ]);
 
         $apiContext = [
@@ -172,7 +132,7 @@ class Landing extends BaseController
             'campaign_name'         => $context['campaign_name'],
             'procedure_category_id' => $context['procedure_category_id'],
             'description'           => implode(' | ', $descriptionParts),
-            'city'                  => $cityForApi !== '' ? $cityForApi : null,
+            'city'                  => $context['city'],
         ];
 
         $tracking = [];
@@ -198,19 +158,12 @@ class Landing extends BaseController
 
         $httpStatus = $result['ok'] ? 200 : (in_array($result['status'], [422, 429], true) ? $result['status'] : 502);
 
-        $thanksUrl = null;
-        if ($result['ok'] && ! empty($context['thanks_url'])) {
-            $back = parse_url((string) $context['landing_page'], PHP_URL_PATH) ?: '/landing/hair-transplant/ak-clinics';
-            $thanksUrl = rtrim((string) $context['thanks_url'], '/') . '?back=' . rawurlencode($back);
-        }
-
         return $this->response->setStatusCode($httpStatus)->setJSON([
-            'ok'         => $result['ok'],
-            'message'    => $result['ok']
+            'ok'      => $result['ok'],
+            'message' => $result['ok']
                 ? 'Thank you! Your request has been submitted. Our team will contact you shortly.'
                 : $result['message'],
-            'errors'     => $result['errors'],
-            'thanks_url' => $thanksUrl,
+            'errors'  => $result['errors'],
         ]);
     }
 }
