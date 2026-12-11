@@ -36,8 +36,11 @@ $cities = [
   'delhi'     => ['name' => 'Delhi',     'tel' => '+917087046120', 'tel_display' => '+91 70870 46120', 'wa' => 'https://wa.me/917087046120'],
   'bangalore' => ['name' => 'Bangalore', 'tel' => '+917087001629', 'tel_display' => '+91 70870 01629', 'wa' => 'https://wa.akclinics.com/AKC1285'],
 ];
-// Default (no ?city=): Ludhiana number + the WhatsApp shortlink used on the live pages. ⚠️ CONFIRM which number brand traffic should ring.
-$default = ['name' => '', 'tel' => '+917087045805', 'tel_display' => '+91 70870 45805', 'wa' => 'https://wa.akclinics.com/AKC1285'];
+// Default (no ?city=): main number (override via .env BRAND_MAIN_PHONE / BRAND_MAIN_PHONE_DISPLAY)
+// + the WhatsApp shortlink used on the live pages.
+$mainPhone        = preg_replace('/\D+/', '', (string) env('BRAND_MAIN_PHONE', '9779944207'));
+$mainPhoneDisplay = (string) env('BRAND_MAIN_PHONE_DISPLAY', '+91 97799 44207');
+$default = ['name' => '', 'tel' => '+91' . substr($mainPhone, -10), 'tel_display' => $mainPhoneDisplay, 'wa' => 'https://wa.akclinics.com/AKC1285'];
 
 $sel   = isset($cities[$brand_city ?? '']) ? $brand_city : '';
 $cur   = $sel ? $cities[$sel] : $default;

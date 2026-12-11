@@ -206,11 +206,22 @@ class Landing extends BaseConfig
     /**
      * Per-location overrides for phones (when they differ by page type).
      * Key: "{pageType}.{location}"
-     * Left empty so every page type uses $locations phones (env-overridable).
+     * Only /landing/hair-transplant/{city}[/candidacy|/cost|/outstation] use these
+     * for Delhi and Ludhiana; other page types and Bangalore use $locations phones.
+     * Override via .env e.g. landing.phoneOverrides.hair-transplant.delhi.phone
      *
      * @var array<string, array{phone?: string, phone_display?: string}>
      */
-    public array $phoneOverrides = [];
+    public array $phoneOverrides = [
+        'hair-transplant.delhi'                => ['phone' => '7888835026', 'phone_display' => '+91 78888 35026'],
+        'hair-transplant-candidacy.delhi'      => ['phone' => '7888835026', 'phone_display' => '+91 78888 35026'],
+        'hair-transplant-city-cost.delhi'      => ['phone' => '7888835026', 'phone_display' => '+91 78888 35026'],
+        'hair-transplant-outstation.delhi'     => ['phone' => '7888835026', 'phone_display' => '+91 78888 35026'],
+        'hair-transplant.ludhiana'             => ['phone' => '8427520670', 'phone_display' => '+91 84275 20670'],
+        'hair-transplant-candidacy.ludhiana'   => ['phone' => '8427520670', 'phone_display' => '+91 84275 20670'],
+        'hair-transplant-city-cost.ludhiana'   => ['phone' => '8427520670', 'phone_display' => '+91 84275 20670'],
+        'hair-transplant-outstation.ludhiana'  => ['phone' => '8427520670', 'phone_display' => '+91 84275 20670'],
+    ];
 
     /**
      * Outstation landing copy per location (districts / hero region).
