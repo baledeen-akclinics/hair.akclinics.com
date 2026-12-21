@@ -47,3 +47,9 @@ $routes->get("({$pageTypes})/({$locations})/", 'Landing::show/$1/$2');
 
 $routes->get("landing/({$pageTypes})/({$locations})", 'Landing::show/$1/$2');
 $routes->get("landing/({$pageTypes})/({$locations})/", 'Landing::show/$1/$2');
+
+/*
+ * Typeform-style assessment funnels
+ *   /typeform/hair-transplant
+ */
+$routes->get('typeform/hair-transplant', 'Typeform::hairTransplant');
