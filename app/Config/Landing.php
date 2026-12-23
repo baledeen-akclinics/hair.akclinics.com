@@ -78,7 +78,7 @@ class Landing extends BaseConfig
             'phone_display'   => '+91 70870 01629',
             'address_short'   => 'Indiranagar',
             'address_phrase'  => 'Located in Indiranagar, our Bengaluru',
-            'surgeries'       => '10,000+',
+            'surgeries'       => '5,000+',
             'whatsapp'        => '919779028861',
             // Override via .env: landing.locations.bangalore.whatsapp_url
             'whatsapp_url'    => 'https://wa.akclinics.com/AKC1285',
@@ -306,17 +306,17 @@ class Landing extends BaseConfig
     public array $seo = [
         'hair-transplant.delhi' => [
             'title'       => 'Hair Transplant in Delhi | Cost, Surgeons & Bio-FUE Clinic – AK Clinics',
-            'description' => "Delhi's top hair transplant clinic offering advanced Bio-FUE by expert surgeons. 5,000+ surgeries, transparent cost & 0% EMI. Book a free consultation!",
+            'description' => "Hair transplant in Delhi with Bio-FUE™ by AK Clinics. 20+ years, 5,000+ procedures, transparent cost & 0% EMI. Book your hair assessment.",
             'canonical'   => 'https://hair.akclinics.com/landing/hair-transplant/delhi',
         ],
         'hair-transplant.bangalore' => [
             'title'       => 'Hair Transplant in Bangalore | Cost, Surgeons & Bio-FUE Clinic – AK Clinics',
-            'description' => "Bangalore's top hair transplant clinic offering advanced Bio-FUE by expert surgeons. 10,000+ surgeries, transparent cost & 0% EMI. Book a free consultation!",
+            'description' => "Hair transplant in Bangalore with Bio-FUE™ by AK Clinics. 20+ years, 5,000+ procedures, transparent cost & 0% EMI. Book your hair assessment.",
             'canonical'   => 'https://hair.akclinics.com/landing/hair-transplant/bangalore',
         ],
         'hair-transplant.ludhiana' => [
             'title'       => 'Hair Transplant in Ludhiana | Cost, Surgeons & Bio-FUE Clinic – AK Clinics',
-            'description' => "Ludhiana's top hair transplant clinic offering advanced Bio-FUE by expert surgeons. 5,000+ surgeries, transparent cost & 0% EMI. Book a free consultation!",
+            'description' => "Hair transplant in Ludhiana with Bio-FUE™ by AK Clinics. 20+ years, 5,000+ procedures, transparent cost & 0% EMI. Book your hair assessment.",
             'canonical'   => 'https://hair.akclinics.com/landing/hair-transplant/ludhiana',
         ],
         'hair-transplant-candidacy.delhi' => [
@@ -366,18 +366,18 @@ class Landing extends BaseConfig
         ],
         'hair-transplant-cost.delhi' => [
             'title'       => 'Hair Transplant Cost in Delhi – Get Exact Price & Free Assessment | AK Clinics',
-            'description' => 'Know your exact hair transplant cost in Delhi. Transparent pricing, advanced Bio-FUE, experienced surgeons & 0% EMI. Book a free assessment!',
+            'description' => 'Know your exact hair transplant cost in Delhi. Transparent pricing, advanced Bio-FUE, experienced surgeons & 0% EMI. Book your hair assessment.',
             'canonical'   => 'https://hair.akclinics.com/landing/hair-transplant-cost/delhi/',
         ],
         'hair-transplant-cost.bangalore' => [
             'title'       => 'Hair Transplant Cost in Bangalore – Get Exact Price & Free Assessment | AK Clinics',
-            'description' => 'Know your exact hair transplant cost in Bangalore. Transparent pricing, advanced Bio-FUE, experienced surgeons & 0% EMI. Book a free assessment!',
+            'description' => 'Know your exact hair transplant cost in Bangalore. Transparent pricing, advanced Bio-FUE, experienced surgeons & 0% EMI. Book your hair assessment.',
             // Preserve corrected spelling (original had typo "angalore")
             'canonical'   => 'https://hair.akclinics.com/landing/hair-transplant-cost/bangalore/',
         ],
         'hair-transplant-cost.ludhiana' => [
             'title'       => 'Hair Transplant Cost in Ludhiana – Get Exact Price & Free Assessment | AK Clinics',
-            'description' => 'Know your exact hair transplant cost in Ludhiana. Transparent pricing, advanced Bio-FUE, experienced surgeons & 0% EMI. Book a free assessment!',
+            'description' => 'Know your exact hair transplant cost in Ludhiana. Transparent pricing, advanced Bio-FUE, experienced surgeons & 0% EMI. Book your hair assessment.',
             'canonical'   => 'https://hair.akclinics.com/landing/hair-transplant-cost/ludhiana/',
         ],
         'hair-treatments.delhi' => [

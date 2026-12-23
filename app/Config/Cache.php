@@ -170,7 +170,8 @@ class Cache extends BaseConfig
      *
      * @var bool|list<string>
      */
-    public $cacheQueryString = false;
+    // Landing pages vary only by ?lp= (ad-group heading) and ?city= (brand page); UTM/gclid don't change the HTML.
+    public $cacheQueryString = ['lp', 'city'];
 
     /**
      * --------------------------------------------------------------------------
