@@ -53,19 +53,19 @@ $track = $sel ? $cities[$sel]['name'] : 'all';
    parking : e.g. 'Parking available'            ⚠️ CONFIRM per clinic */
 $clinics = [
   ['id' => 'ldh-sarabha', 'city' => 'ludhiana', 'area' => 'Sarabha Nagar',
-   'address' => '51-E, Sarabha Nagar, Opp. Kipps Market, Ludhiana, Punjab 141001',
+   'address' => '51-E, Sarabha Nagar, Opp Kipps Market, Ludhiana, Punjab 141001',
    'maps' => 'https://www.google.com/maps/search/?api=1&query=AK+Clinics+51-E+Sarabha+Nagar+Ludhiana+141001',
    'photo' => 'ludhiana-sarabha-nagar.webp', 'hours' => '', 'services' => '', 'parking' => ''],
   ['id' => 'ldh-aggar', 'city' => 'ludhiana', 'area' => 'Aggar Nagar',
-   'address' => '60, Canal Road, South End, Aggar Nagar, Ludhiana, Punjab 141012',
+   'address' => '60, Canal Rd, South End, Aggar Nagar, Ludhiana, Punjab 141012',
    'maps' => 'https://www.google.com/maps/search/?api=1&query=AK+Clinics+60+Canal+Road+Aggar+Nagar+Ludhiana+141012',
    'photo' => 'ludhiana-aggar-nagar.webp', 'hours' => '', 'services' => '', 'parking' => ''],
   ['id' => 'del-gk1', 'city' => 'delhi', 'area' => 'Greater Kailash-1',
-   'address' => 'M-20, Hansraj Gupta Marg, Near M Block Market, Greater Kailash-1, New Delhi 110048',
+   'address' => 'M-20, GK-I, Near M Block Market, Delhi 110048',
    'maps' => 'https://www.google.com/maps/search/?api=1&query=AK+Clinics+M-20+Greater+Kailash+1+New+Delhi+110048',
    'photo' => 'delhi-clinic.webp', 'hours' => '', 'services' => '', 'parking' => ''],
   ['id' => 'blr-indiranagar', 'city' => 'bangalore', 'area' => 'Indiranagar',
-   'address' => '100 Feet Road, Indiranagar, Bengaluru, Karnataka', // ⚠️ CONFIRM building no. + PIN
+   'address' => '149, 10th Cross Rd, Indiranagar, Bengaluru 560038',
    'maps' => 'https://www.google.com/maps/search/?api=1&query=AK+Clinics+100+Feet+Road+Indiranagar+Bengaluru',
    'photo' => 'bangalore-indiranagar.webp', 'hours' => '', 'services' => '', 'parking' => ''],
 ];
@@ -111,7 +111,7 @@ $tc = fn($name) => esc(json_encode($name), 'attr'); // safe JS string inside onc
     .fonts-loaded body{font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
     .fonts-loaded h1,.fonts-loaded h2,.fonts-loaded h3{letter-spacing:-.01em}
     /* brand-page additions (only new elements; everything else uses style.css) */
-    .official-tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#d9650a;background:#fff1e6;border-radius:999px;padding:5px 12px}
+    .official-tag{display:block;font-size:18px;font-weight:700;letter-spacing:.02em;color:#fd7e14;margin-top:6px}
     .quick-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
     .qa-btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:11px 16px;border-radius:10px;border:1px solid #e6e8ee;background:#fff;color:#0f172a}
     .qa-btn.call{background:#0f172a;border-color:#0f172a;color:#fff}
@@ -221,7 +221,7 @@ $tc = fn($name) => esc(json_encode($name), 'attr'); // safe JS string inside onc
     <!-- Header -->
     <header class="header">
         <div class="container row">
-            <div class="brand"><div class="brand-badge">AK</div> AK Clinics</div>
+            <div class="brand"><img src="<?= esc($img) ?>ak-logo.svg" alt="AK Clinics" width="143" height="40" style="height:40px;width:auto;display:block"></div>
             <nav class="nav" aria-label="Primary">
                 <a href="#clinics">Clinics</a><a href="#results">Results</a><a href="#treatments">Treatments</a><a href="#doctors">Doctors</a><a href="#testimonials">Patient Stories</a><a href="#faq">FAQ</a>
             </nav>
@@ -243,7 +243,7 @@ $tc = fn($name) => esc(json_encode($name), 'attr'); // safe JS string inside onc
     <section class="hero">
         <div class="container hero-wrap">
             <div>
-                <span class="official-tag">AK Clinics</span>
+                <span class="official-tag">AK Clinics · Since 2008</span>
                 <h1>Hair Transplant Clinics in India: Ludhiana, Delhi &amp; Bangalore</h1>
                 <p>Book a hair transplant consultation at your nearest AK Clinics. Founded in 2008 by Dr Kapil Dua and Dr Aman Dua, with four clinics following the same clinical protocols.</p>
                 <ul class="hero-list">
@@ -558,12 +558,14 @@ $tc = fn($name) => esc(json_encode($name), 'attr'); // safe JS string inside onc
                         </div>
                     </div></div>
                     <div class="swiper-slide"><div class="d-card">
-                        <div class="d-media"><?= ak_pic($img, 'dr-suhail', 'Dr Suhail') ?></div>
+                        <div class="d-media"><?= ak_pic($img, 'dr-gagan', 'Dr Gagandeep Singh') ?></div>
                         <div class="d-body">
-                            <h3 style="margin:0 0 6px">Dr Suhail</h3>
-                            <strong>Dermatologist &amp; Hair Transplant Surgeon</strong>
+                            <h3 style="margin:0 0 6px">Dr Gagandeep Singh</h3>
+                            <strong>Consultant Dermatologist &amp; Hair Transplant Surgeon</strong>
                             <ul>
-                                <li>MBBS, MD in Dermatology</li><!-- ⚠️ confirm with Dr Kapil before go-live -->
+                                <li>MBBS, MD (Dermatology, Venereology &amp; Leprosy)</li>
+                                <li>Member, IADVL</li>
+                                <li>Trained in hair transplantation by Dr Kapil Dua &amp; Dr Aman Dua</li>
                             </ul>
                         </div>
                     </div></div>

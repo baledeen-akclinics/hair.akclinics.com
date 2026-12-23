@@ -28,6 +28,11 @@ class Landing extends BaseController
         $ctx  = service('landingContext');
         $data = $ctx->resolveBrand($brandCity);
 
+        // Full-page cache in production only (pages are static; forms post via AJAX)
+        if (ENVIRONMENT === 'production') {
+            $this->cachePage(3600);
+        }
+
         return view('landing/brand-ak-clinics', $data);
     }
 
@@ -49,6 +54,10 @@ class Landing extends BaseController
 
         if (! is_file(APPPATH . 'Views/' . $viewFile . '.php')) {
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        if (ENVIRONMENT === 'production') {
+            $this->cachePage(3600);
         }
 
         return view($viewFile, $data);

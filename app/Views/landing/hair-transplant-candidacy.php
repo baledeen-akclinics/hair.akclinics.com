@@ -28,6 +28,8 @@ $cityName = $loc['name'];
 $topbarCity = $loc['topbar_city'];
 $surgeries = $loc['surgeries'];
 $addressPhrase = $loc['address_phrase'];
+$priceFrom = '₹60,000'; // TODO confirm ₹50,000 vs ₹60,000
+$clinicImg = ['ludhiana' => 'ludhiana-clinic.webp', 'bangalore' => 'bangalore-indiranagar.webp'][$location_slug] ?? 'delhi-clinic.webp';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -78,7 +80,7 @@ $addressPhrase = $loc['address_phrase'];
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"></noscript>
 
   <!-- ✅ Async site CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/swiper@9/swiper-bundle.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="<?= esc($asset_base) ?>assets/swiper-bundle.min.css" media="print" onload="this.media='all'">
   <link rel="preload" href="<?= esc($css_url) ?>" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="<?= esc($css_url) ?>"></noscript>
 
@@ -139,15 +141,35 @@ function gtag_report_conversion(url) {
 </script>
 
   
+  <!-- mobile + layout tweaks -->
+  <style>
+    .lp-new .form-card label.error:empty,.lp-new .form-card label.error[style*="none"]{display:none}
+    .lp-new .form-card form{gap:10px!important}
+    .lp-new .lp-kicker{display:block;font-size:18px;font-weight:700;color:#fd7e14;letter-spacing:.02em;margin-top:26px}
+    .lp-new .hero h1{margin-top:6px!important}
+    @media (max-width:980px){.lp-new .lp-kicker{margin-top:8px}}
+    .lp-new .brand-logo{height:40px;width:auto;display:block}
+    .lp-new .infra .tile{aspect-ratio:4/3}
+    .lp-new .infra-hint{display:none;text-align:center;font-size:14px;font-weight:700;color:#fd7e14;margin:4px 0 10px}
+    @media (max-width:640px){
+      .lp-new .topbar .tb-text{display:none}
+      .lp-new .topbar .container{justify-content:center}
+      .lp-new .brand-logo{height:34px}
+      /* Facilities gallery: swipe sideways instead of a long vertical stack */
+      .lp-new .infra{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+      .lp-new .infra .tile{flex:0 0 78%;scroll-snap-align:start}
+      .lp-new .infra-hint{display:block}
+    }
+  </style>
 </head>
 
-<body class="push-bottom">
+<body class="push-bottom lp-new">
 
 
     <!-- Topbar -->
     <div class="topbar">
         <div class="container">
-            <div>#1 Hair Transplant Clinic in <?= esc($topbarCity) ?></div>
+            <div class="tb-text">Hair Transplant Clinic in <?= esc($cityName) ?> · AK Clinics</div>
             <div><a href="tel:<?= esc($phone, 'attr') ?>" onclick="return gtag_report_conversion();">Call: <?= esc($phoneDisplay) ?></a></div>
         </div>
     </div>
@@ -156,13 +178,13 @@ function gtag_report_conversion(url) {
     <header class="header">
         <div class="container row">
             <div class="brand">
-                <div class="brand-badge">AK</div> AK Clinics
+                <img class="brand-logo" src="<?= esc($asset_base) ?>image/ak-logo.svg" alt="AK Clinics" width="143" height="40">
             </div>
             <nav class="nav" aria-label="Primary">
                 <a href="#results">Results</a><a href="#treatments">Treatments</a><a href="#doctors">Doctors</a><a
-                    href="#testimonials">Testimonials</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a>
+                    href="#testimonials">Testimonials</a><a href="#faq">FAQ</a>
             </nav>
-            <a class="cta-btn" href="javascript:void(0)" onclick="document.getElementById('openCalc').click()">Check My Candidacy</a>
+            <a class="cta-btn" href="javascript:void(0)" onclick="document.getElementById('openCalc').click()">Check If I'm Suitable</a>
             <button id="hamb" class="hamburger"><span></span></button>
         </div>
         <nav id="mnav" class="mnav">
@@ -170,29 +192,29 @@ function gtag_report_conversion(url) {
             <a href="#treatments" onclick="toggleMenu(false)">Treatments</a>
             <a href="#doctors" onclick="toggleMenu(false)">Doctors</a>
             <a href="#testimonials" onclick="toggleMenu(false)">Testimonials</a>
-            <a href="#reviews" onclick="toggleMenu(false)">Reviews</a>
+            
             <a href="#faq" onclick="toggleMenu(false)">FAQ</a>
-            <a href="javascript:void(0)" onclick="toggleMenu(false); document.getElementById('openCalc').click()" style="color:#fd7e14;font-weight:800">Check My Candidacy</a>
+            <a href="javascript:void(0)" onclick="toggleMenu(false); document.getElementById('openCalc').click()" style="color:#fd7e14;font-weight:800">Check If I'm Suitable</a>
         </nav>
     </header>
     <!-- HERO -->
     <section class="hero">
-        <div class="container hero-wrap">
+        <div class="container hero-wrap" style="align-items:start">
             <div>
-                <h1>Are You a Hair Transplant Candidate?</h1>
-                <p>Find out with a doctor assessment — covering Norwood grade, diffuse thinning, donor area strength, FUT scar correction and beard-to-scalp options, before any hair transplant in <?= esc($cityName) ?> is recommended. No guesswork, no upfront pressure.</p>
+                <span class="lp-kicker">AK Clinics · <?= esc($cityName) ?></span>
+                <h1>Can You Get a Hair Transplant in <?= esc($cityName) ?>?</h1>
+                <p>Find out in one doctor assessment whether a hair transplant suits your hair loss and donor area, with no guesswork and no pressure.</p>
                 <ul class="hero-list">
-                    <li>American Board Certified Doctors</li>
-                    <li>Candidacy assessed on Norwood grade, diffuse thinning &amp; donor area</li>
-                    <li><?= esc($surgeries) ?> Successful Surgeries</li>
-                    <li>FUT scar repair, failed-transplant correction &amp; beard transplant evaluated</li>
-                    <li>Transparent pricing & 0% Easy EMI</li>
-
-
+                    <li>Founded by Dr Kapil Dua &amp; Dr Aman Dua, developers of Bio-FUE™</li>
+                    <li>Hair-loss stage, thinning &amp; donor area checked by a doctor</li>
+                    <li>20+ Years · 5,000+ Hair Transplants</li>
+                    <li>Trusted by Celebrities &amp; Professionals</li>
                 </ul>
+                <div style="margin:16px 0 4px"><a href="javascript:void(0)" onclick="document.getElementById('openCalc').click()" style="display:inline-flex;align-items:center;gap:8px;background:#fd7e14;color:#fff;font-weight:800;font-size:16px;padding:13px 22px;border-radius:12px;box-shadow:0 10px 22px rgba(253,126,20,.32)">Check If I'm Suitable →</a></div>
             </div>
             <aside class="form-card" id="assessment">
-                <h3>Get Your Hair Assessment Now!</h3>
+                <h3>Find Out How Many Grafts You Need</h3>
+                <p style="margin:-4px 0 10px;font-size:14px;color:#555">Get your personalised graft &amp; cost estimate from our doctor-led team.</p>
                 <form id="lead_otp" style="display:grid;gap:12px">
                     <input type="hidden" name="lp_url" value="<?= esc(base_url()) ?>" />
 <input type="hidden" name="lead_source" value="<?= esc($campaign_id ?? $source_id, 'attr') ?>">
@@ -231,7 +253,7 @@ function gtag_report_conversion(url) {
                         maxlength="10" oninput='this.value=this.value.replace(/[^0-9]/g,"")'>
                     <label id="mobile_no-error" class="error" for="mobile_no"></label>
 
-                    <input class="input" placeholder="Enter Email" name="email">
+                    <input class="input" type="email" placeholder="Email (optional)" name="email" autocomplete="email">
 
                     <select id="city" name="cliniccity" class="input">
                         <option value="">Clinic Location</option>
@@ -246,7 +268,8 @@ function gtag_report_conversion(url) {
                     </label>
                     <label id="contact_consent-error" class="error contact-consent-error" for="contact_consent" style="display:none"></label>
 
-                    <button type="submit" class="btn-primary">Submit Now<i class="fas fa-arrow-right"></i></button>
+                    <button type="submit" class="btn-primary" style="font-family:inherit;font-size:16px">Get My Graft &amp; Cost Estimate <i class="fas fa-arrow-right"></i></button>
+                    <div style="font-size:12px;color:#667085;text-align:center">🔒 Your details stay private · We call within working hours</div>
                 </form>
                 <!-- <div id="sendlead-show" style="display:none;">Thank you! Your lead is submitted.</div>
                 <div class="form-note">Get a free hair assessment reports. T&C apply.</div> -->
@@ -255,9 +278,9 @@ function gtag_report_conversion(url) {
         <div class="ticker">
             <div class="container">
                 <div class="t-track">
-                    <div class="t-item"><span class="t-icon">✔</span>No Touch to Root Technique</div>
-                    <div class="t-item"><span class="t-icon">✔</span>Virtually Painless & Faster Healing</div>
-                    <div class="t-item"><span class="t-icon">✔</span>Award-Winning Team of Doctors</div>
+                    <div class="t-item"><span class="t-icon">✔</span>Bio-FUE™: Our Own Trademarked Technique</div>
+                    <div class="t-item"><span class="t-icon">✔</span>Comfortable Procedure Under Local Anaesthesia</div>
+                    <div class="t-item"><span class="t-icon">✔</span>95% Success Rate · 99% No-Swelling Rate</div>
                     <div class="t-item"><span class="t-icon">✔</span>Minimal Downtime</div>
                     <div class="t-item"><span class="t-icon">✔</span>20+ Years. 4 Clinics. 1 Trusted Brand</div>
                 </div>
@@ -282,9 +305,9 @@ function gtag_report_conversion(url) {
     <section class="section" id="results">
         <div class="container">
             <div class="section-head">
-                <h2 class="section-title">Celebrity-Trusted | <?= esc($loc['possessive']) ?> No.1 Hair Transplant Clinic</h2>
+                <h2 class="section-title">Hair Transplants in <?= esc($cityName) ?> by AK Clinics | 20+ Years · 5,000+ Procedures</h2>
             </div>
-            <p class="lead"><?= esc($surgeries) ?> successful surgeries • 20+ years of expertise • Advanced Bio-FUE technology.</p>
+            <p class="lead">Real results from AK Clinics patients. Individual results vary; images shared with patient consent.</p>
 
             <div class="tabbar">
                 <button class="pill active" data-tab="tab-r">Results</button>
@@ -501,19 +524,15 @@ function gtag_report_conversion(url) {
             <!-- WHY Choose -->
             <div id="tab-w" class="tabp" style="display:none">
                 <div class="grid-2">
-                    <img src="<?= esc($asset_base) ?>image/delhi-clinic.webp"
-                        alt="Explainer">
+                    <img src="<?= esc($asset_base) ?>image/<?= esc($clinicImg) ?>"
+                        alt="AK Clinics hair transplant clinic in <?= esc($cityName, 'attr') ?>" loading="lazy">
 
                     <div>
-                        <h2 style="margin:0 0 10px">Best Hair Transplant Clinic in <?= esc($cityName) ?></h3>
+                        <h2 style="margin:0 0 10px">Why Patients Choose Our <?= esc($cityName) ?> Hair Transplant Clinic</h2>
                             <p style="margin:0 0 10px; color:#667085;">Choosing the right clinic is key to achieving
                                 long-term, natural-looking results. At AK Clinics, <?= esc($cityName) ?>, every hair transplant is
                                 performed by qualified doctors ensuring unmatched safety, precision, and aesthetics.</p>
-                            <p style="margin:0 0 10px; color:#667085;"><?= esc($addressPhrase) ?>
-                                center is one of India’s most trusted names in Bio-FUE Hair Transplants, led by
-                                world-renowned surgeons Dr. Kapil Dua and Dr. Aman Dua. With over <?= esc($surgeries) ?> successful
-                                surgeries and more than 95% success rate, AK Clinics has earned the trust of thousands
-                                of patients, from celebrities to professionals. </p>
+                            <p style="margin:0 0 10px; color:#667085;"><?= esc($addressPhrase) ?> center is part of AK Clinics, founded by Dr Kapil Dua and Dr Aman Dua, who developed the Bio-FUE™ technique. With 20+ years of experience and 5,000+ procedures performed, AK Clinics is trusted by patients from all walks of life, including celebrities and professionals.</p>
                     </div>
                 </div>
             </div>
@@ -528,19 +547,15 @@ function gtag_report_conversion(url) {
                     <div>
                         <h2 style="margin:0 0 10px">Why Choose AK Clinics?</h3>
                             <p style="margin:0 0 10px; color:#667085;">
-                                At AK Clinics we recommend what is best for the patient. So we proudly acclaim that
-                                wherever you plan hair transplant in <?= esc($cityName) ?> but you must take advice from us as it does
-                                not cost anything. We also strive to provide great aesthetic results through our
-                                experienced surgeon at affordable cost.
+                                Choosing where to get a hair transplant is a long-term decision. Here is what patients in <?= esc($cityName) ?> get at AK Clinics.
                             </p>
                             <ul class="ul-check">
-                                <li>India's Leading Hair Transplant Clinics</li>
-                                <li>Doctor-led procedures performed only by qualified surgeons</li>
-                                <li>20+ years of experience, <?= esc($surgeries) ?> successful surgeries, and 5 million+ grafts
-                                    transplanted</li>
-                                <li>Advanced Bio-FUE technique ensuring faster recovery and higher graft survival.</li>
-                                <li>Trusted by Celebrities & Recommended by Patients across India and abroad.</li>
-                                <li>Transparent pricing with 0% finance options — no hidden costs.</li>
+                                <li>Founded by Dr Kapil Dua and Dr Aman Dua, who developed the Bio-FUE™ technique</li>
+                                <li>20+ years of experience and 5,000+ procedures performed</li>
+                                <li>95% success rate, 99% no-swelling rate and less than 3% graft wastage (AK Clinics data)</li>
+                                <li>Procedures carried out by a doctor-led surgical team</li>
+                                <li>Trusted by celebrities and professionals</li>
+                                <li>Clear cost discussion after your graft assessment, with 0% EMI options</li>
                             </ul>
                     </div>
                 </div>
@@ -603,7 +618,7 @@ function gtag_report_conversion(url) {
                   <p>Restore your hair and confidence with advanced Bio-FUE techniques. </p>
                   <strong>Benefits</strong>
                   <ul>
-                    <li>100% doctor-performed procedure</li>
+                    <li>Doctor-led procedure</li>
                     <li>Natural density & hairline design</li>
                     <li>Fast recovery, lasting results</li>
                   </ul>
@@ -716,7 +731,7 @@ function gtag_report_conversion(url) {
                       <strong>Benefits</strong>
                       <ul>
                         <li>Revives thinning areas</li>
-                        <li>No visible scars</li>
+                        <li>Minimal, discreet scarring</li>
                         <li>Safe & customized for women</li>
                       </ul>
                     </div>
@@ -741,7 +756,7 @@ function gtag_report_conversion(url) {
     <section class="section" id="doctors">
         <div class="container">
             <div class="section-head">
-                <h2 class="section-title">Best Hair Transplant Surgeon in <?= esc($cityName) ?></h2>
+                <h2 class="section-title">Meet the Doctors Behind Your Hair Transplant</h2>
             </div>
                 <div class="swiper" id="docSwiper">
                   <div class="swiper-wrapper">
@@ -811,19 +826,19 @@ function gtag_report_conversion(url) {
                       </div>
                     </div>
 
-                    <!-- Dr. Suhail -->
+                    <!-- Dr. Gagan -->
                     <div class="swiper-slide">
                       <div class="d-card">
                         <div class="d-media">
                           <picture>
                             <source type="image/webp"
-                                    srcset="<?= esc($asset_base) ?>image/dr-suhail-360.webp 360w,
-                                            <?= esc($asset_base) ?>image/dr-suhail-740.webp 740w,
-                                            <?= esc($asset_base) ?>image/dr-suhail-980.webp 980w,
-                                            <?= esc($asset_base) ?>image/dr-suhail-1080.webp 1080w">
+                                    srcset="<?= esc($asset_base) ?>image/dr-gagan-360.webp 360w,
+                                            <?= esc($asset_base) ?>image/dr-gagan-740.webp 740w,
+                                            <?= esc($asset_base) ?>image/dr-gagan-980.webp 980w,
+                                            <?= esc($asset_base) ?>image/dr-gagan-1080.webp 1080w">
                             <img
-                              src="<?= esc($asset_base) ?>image/dr-suhail-740.webp"
-                              alt="Dr. Suhail"
+                              src="<?= esc($asset_base) ?>image/dr-gagan-740.webp"
+                              alt="Dr. Gagandeep Singh"
                               loading="lazy" decoding="async"
                               width="740" height="908"
                               sizes="(max-width: 480px) 360px,
@@ -833,17 +848,16 @@ function gtag_report_conversion(url) {
                           </picture>
                         </div>
                         <div class="d-body">
-                          <h3 style="margin:0 0 6px">Dr. Suhail</h3>
-                          <strong>Dermatologist & Hair Transplant Surgeon</strong>
+                          <h3 style="margin:0 0 6px">Dr. Gagandeep Singh</h3>
+                          <strong>Consultant Dermatologist &amp; Hair Transplant Surgeon</strong>
                           <ul>
-                            <li>MBBS, MD in Dermatology</li>
-                            <li>Specializes in FUE and Bio-FUE</li>
-                            <li>Hair Restoration Expert</li>
+                            <li>MBBS, MD (Dermatology, Venereology &amp; Leprosy)</li>
+                            <li>Member, IADVL</li>
+                            <li>Trained in hair transplantation by Dr Kapil Dua &amp; Dr Aman Dua</li>
                           </ul>
                         </div>
                       </div>
                     </div>
-
                   </div>
                 </div>
 
@@ -856,11 +870,11 @@ function gtag_report_conversion(url) {
     <section class="section" id="infra">
         <div class="container">
             <div class="section-head">
-                <h2 class="section-title">Experience World-Class Facilities & Care</h2>
+                <h2 class="section-title">Our Doctors, Patients &amp; Recognition</h2>
             </div>
-            <p class="lead">Step inside AK Clinics - where medical excellence meets modern comfort.
-            <p>
+            <p class="lead">Moments from our clinics, patient visits and international hair restoration conferences.</p>
 
+            <div class="infra-hint">← Swipe to see more photos →</div>
             <div class="infra" style="margin-top:16px">
                 <div class="tile">
   <picture>
@@ -871,7 +885,7 @@ function gtag_report_conversion(url) {
                     <?= esc($asset_base) ?>image/infra-1-1080.webp 1080w">
     <img
       src="<?= esc($asset_base) ?>image/infra-1-740.webp"
-      alt="Clinic lobby"
+      alt="AK Clinics doctor in a media interview"
       loading="lazy" decoding="async"
       width="740" height="908"
       sizes="(max-width: 480px) 360px,
@@ -882,25 +896,25 @@ function gtag_report_conversion(url) {
 </div>
 
                 <div class="tile"><img loading="lazy"
-                        src="<?= esc($asset_base) ?>image/infra-2.webp" alt="Clinic facade">
+                        src="<?= esc($asset_base) ?>image/infra-2.webp" alt="AK Clinics doctor with a hair transplant patient">
                 </div>
                 <div class="tile"><img loading="lazy"
-                        src="<?= esc($asset_base) ?>image/infra-3.webp" alt="Procedure room">
+                        src="<?= esc($asset_base) ?>image/infra-3.webp" alt="Dr Kapil Dua speaking at a hair restoration conference, 2024">
                 </div>
                 <div class="tile"><img loading="lazy"
                         src="<?= esc($asset_base) ?>image/infra-4.webp"
-                        alt="Consultation room"></div>
+                        alt="AK Clinics doctors at the Haircon 2017 hair restoration conference"></div>
                 <div class="tile"><img loading="lazy"
-                        src="<?= esc($asset_base) ?>image/infra-5.webp" alt="Recovery suite">
+                        src="<?= esc($asset_base) ?>image/infra-5.webp" alt="AK Clinics doctors with patients">
                 </div>
                 <div class="tile"><img loading="lazy"
-                        src="<?= esc($asset_base) ?>image/infra-6.webp" alt="Equipment">
+                        src="<?= esc($asset_base) ?>image/infra-6.webp" alt="AK Clinics doctor at the ISHRS World Congress, Panama">
                 </div>
                 <div class="tile"><img loading="lazy"
-                        src="<?= esc($asset_base) ?>image/infra-7.webp" alt="Waiting area">
+                        src="<?= esc($asset_base) ?>image/infra-7.webp" alt="Hair transplant procedure room at AK Clinics">
                 </div>
                 <div class="tile"><img loading="lazy"
-                        src="<?= esc($asset_base) ?>image/infra-8.webp" alt="OT standards">
+                        src="<?= esc($asset_base) ?>image/infra-8.webp" alt="Dermatology and aesthetic treatments at AK Clinics">
                 </div>
             </div>
         </div>
@@ -1079,53 +1093,85 @@ function gtag_report_conversion(url) {
     </section>
 
 
-    <!-- TEXT REVIEWS -->
-    <section class="section" id="reviews">
+    <!-- VISIT OUR CLINIC + GOOGLE REVIEWS -->
+<?php
+// Google Business Profile data (rating snapshot Dec 2026 — update occasionally)
+$akClinics = [
+    'ludhiana'  => [
+        ['name' => 'AK Clinics, Sarabha Nagar', 'addr' => '51-E, Sarabha Nagar, Opp Kipps Market, Ludhiana, Punjab 141001', 'img' => 'ludhiana-sarabha-nagar.webp', 'pid' => 'ChIJ6XD9e86DGjkRls7tTCApl2M', 'rating' => '4.7', 'count' => '1,346'],
+        ['name' => 'AK Clinics, Aggar Nagar', 'addr' => '60, Canal Rd, South End, Aggar Nagar, Ludhiana, Punjab 141012', 'img' => 'ludhiana-aggar-nagar.webp', 'pid' => 'ChIJ159s26yBGjkRIOzSp4TllQE', 'rating' => '4.8', 'count' => '632'],
+    ],
+    'delhi'     => [
+        ['name' => 'AK Clinics, Greater Kailash-1', 'addr' => 'M-20, GK-I, Near M Block Market, Delhi 110048', 'img' => 'delhi-clinic.webp', 'pid' => 'ChIJ6QY_zcWDGjkR_YwHBuRYpYY', 'rating' => '4.7', 'count' => '974'],
+    ],
+    'bangalore' => [
+        ['name' => 'AK Clinics, Indiranagar', 'addr' => '149, 10th Cross Rd, Indiranagar, Bengaluru 560038', 'img' => 'bangalore-indiranagar.webp', 'pid' => 'ChIJ-bUtyBsVrjsRTnomFdmJY9o', 'rating' => '4.6', 'count' => '443'],
+    ],
+][$location_slug] ?? [];
+?>
+<?php if ($akClinics): ?>
+    <style>
+      .vc-grid{display:grid;gap:18px;margin-top:18px}
+      .vc-card{display:grid;grid-template-columns:1fr 1.1fr;background:#fff;border:1px solid #eef2f7;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(2,8,20,.06)}
+      .vc-media{min-height:260px;background:#eef1f6;position:relative}
+      .vc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .vc-body{padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+      .vc-body h3{margin:0;font-size:20px}
+      .vc-rating{display:flex;align-items:center;gap:8px;font-weight:700;color:#0f172a}
+      .vc-rating .stars{color:#fbbc04;letter-spacing:1px}
+      .vc-rating a{font-weight:600;color:#667085;text-decoration:underline}
+      .vc-row{display:flex;gap:10px;color:#475467;font-size:15px}
+      .vc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+      .vc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border-radius:10px;font-weight:700;font-size:15px;border:1px solid #e5e7eb;color:#0f172a;background:#fff}
+      .vc-btn.primary{background:#fd7e14;border-color:#fd7e14;color:#fff}
+      @media (max-width:760px){.vc-card{grid-template-columns:1fr}.vc-media{min-height:200px}.vc-actions .vc-btn{flex:1 1 45%}}
+      .vc-multi .vc-grid{grid-template-columns:1fr 1fr}
+      .vc-multi .vc-card{grid-template-columns:1fr}
+      .vc-multi .vc-media{min-height:220px}
+      .vc-hint{display:none;text-align:center;font-size:14px;font-weight:700;color:#fd7e14;margin:10px 0 0}
+      @media (max-width:760px){
+        .vc-multi .vc-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+        .vc-multi .vc-card{flex:0 0 88%;scroll-snap-align:start}
+        .vc-multi .vc-hint{display:block}
+      }
+      /* compact overrides */
+      .vc-grid{max-width:960px;margin-left:auto;margin-right:auto}
+      .vc-media{min-height:200px}
+      .vc-multi .vc-media{min-height:0;aspect-ratio:16/7}
+      .vc-body{padding:16px 18px;gap:7px}
+      .vc-body h3{font-size:18px}
+      .vc-rating{font-size:15px}
+      .vc-row{font-size:14px;gap:8px}
+      .vc-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:4px}
+      .vc-btn{padding:9px 8px;font-size:14px;white-space:nowrap}
+      @media (max-width:760px){.vc-multi .vc-card{flex:0 0 85%}.vc-actions .vc-btn{flex:none}.vc-btn{font-size:13px;padding:9px 4px}}
+    </style>
+    <section class="section<?= count($akClinics) > 1 ? ' vc-multi' : '' ?>" id="visit" style="background:#f8f9fb">
         <div class="container">
-            <div class="section-head">
-                <h2 class="section-title">What Our Patients Say About Us</h2>
-            </div>
-
-            <div class="swiper" id="revSwiper" style="margin-top:12px">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                        <div class="review"><strong>Rohit Khanna</strong> ★★★★★<br>“Had my hair transplant at AK Clinics
-                            <?= esc($cityName) ?> under Dr. Kapil Dua. The results look natural and the entire process was handled with
-                            great care.”</div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="review"><strong>Ankit Verma</strong> ★★★★★<br>“Dr. Kapil Dua and his team at AK
-                            Clinics <?= esc($cityName) ?> are extremely professional. My hairline design and overall density look very
-                            natural.”</div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="review"><strong>Karan Mehta</strong> ★★★★★<br>“I chose AK Clinics <?= esc($cityName) ?> after a lot
-                            of research. The consultation with Dr. Kapil Dua was detailed, and I’m very happy with the
-                            outcome.”</div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="review"><strong>Ravi Bhatia</strong> ★★★★★<br>“Dr. Kapil Dua personally ensured
-                            every detail was taken care of. The <?= esc($cityName) ?> clinic is modern, hygienic, and truly
-                            patient-focused.”</div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="review"><strong>Sandeep Malhotra</strong> ★★★★★<br>“My experience at AK Clinics
-                            <?= esc($cityName) ?> was excellent. The staff was attentive, and my results after the transplant are
-                            impressive and natural.”</div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="review"><strong>Amit Arora</strong> ★★★★★<br>“I chose AK Clinics <?= esc($cityName) ?> after a lot
-                            of research. The consultation with Dr. Kapil Dua was detailed, and I’m very happy with the
-                            outcome.”</div>
+            <div class="section-head"><h2 class="section-title">Visit Our Hair Transplant Clinic in <?= esc($cityName) ?></h2></div>
+            <p class="lead">Rated by patients on Google. Walk in for your hair assessment or call to book a time.</p>
+            <div class="vc-grid">
+            <?php foreach ($akClinics as $c): ?>
+                <div class="vc-card">
+                    <div class="vc-media"><img src="<?= esc($asset_base) ?>image/<?= esc($c['img']) ?>" alt="<?= esc($c['name'], 'attr') ?> hair transplant clinic" loading="lazy" decoding="async"></div>
+                    <div class="vc-body">
+                        <h3><?= esc($c['name']) ?></h3>
+                        <div class="vc-rating"><span><?= esc($c['rating']) ?></span><span class="stars">★★★★★</span>
+                            <a href="https://search.google.com/local/reviews?placeid=<?= esc($c['pid'], 'url') ?>" target="_blank" rel="noopener"><?= esc($c['count']) ?> Google reviews</a></div>
+                        <div class="vc-row"><span>📍</span><span><?= esc($c['addr']) ?></span></div>
+                        <div class="vc-row"><span>🕘</span><span>Open daily, 10 AM – 7 PM</span></div>
+                        <div class="vc-actions">
+                            <a class="vc-btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=<?= rawurlencode($c['name']) ?>&amp;query_place_id=<?= esc($c['pid'], 'url') ?>" target="_blank" rel="noopener">📍 Directions</a>
+                            <a class="vc-btn" href="tel:<?= esc($phone, 'attr') ?>">📞 Call</a>
+                            <a class="vc-btn" href="javascript:void(0)" onclick="document.getElementById('openCalc').click()">Book Now</a>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="caro-controls pin-top-right">
-                <button class="caro-btn" id="revPrev" title="Previous"><span>‹</span></button>
-                <button class="caro-btn" id="revNext" title="Next"><span>›</span></button>
+            <?php endforeach; ?>
             </div>
         </div>
     </section>
+<?php endif; ?>
 
     <!-- FAQ -->
     <section class="section" id="faq">
@@ -1180,9 +1226,9 @@ function gtag_report_conversion(url) {
                         </svg>
                     </div>
                     <div class="faq-a">All transplants are doctor-led, using advanced Bio-FUE for faster healing and
-                        natural density. AK Clinics is celebrity-trusted, maintains a 95%+ success rate, and follows
-                        international hygiene standards.</div>
+                        natural density. AK Clinics reports a 95% success rate and a 99% no-swelling rate, and is trusted by patients including celebrities and professionals.</div>
                 </div>
+                <div id="faqMore" style="display:none">
 
 
                 <div class="faq-item">
@@ -1230,9 +1276,14 @@ function gtag_report_conversion(url) {
                             <path d="M6 9l6 6 6-6" stroke="#111" stroke-width="2" />
                         </svg>
                     </div>
-                    <div class="faq-a">Both techniques are effective, but Bio-FUE offers more precision and customization. The grafts are extracted and implanted as per your hair length using special tools, ensuring smooth placement and over 95% success rate - that’s why it’s our most preferred method at AK Clinics.</div>
+                    <div class="faq-a">Both are FUE-based methods. At AK Clinics we perform Bio-FUE™, our trademarked technique, where grafts are extracted and implanted to suit your hair length and direction. Your doctor will explain which approach suits your case at the assessment.</div>
                 </div>
 
+                            </div>
+                <div style="text-align:center;margin-top:6px">
+                    <button type="button" id="faqMoreBtn" style="border:0;cursor:pointer;font-family:inherit;font-weight:700;background:#fd7e14;color:#fff;border-radius:999px;padding:10px 18px"
+                        onclick="var m=document.getElementById('faqMore');var o=m.style.display==='none';m.style.display=o?'block':'none';this.textContent=o?'Show fewer questions':'View more questions';">View more questions</button>
+                </div>
             </div>
         </div>
     </section>
@@ -1242,7 +1293,7 @@ function gtag_report_conversion(url) {
         <div class="container">
             <h3>Not sure if you're a good candidate?</h3>
             <p>Select your Norwood stage and see what's possible in your case. Takes under a minute.</p>
-            <button class="cta-btn-white" id="openCalc">Check My Candidacy</button>
+            <button class="cta-btn-white" id="openCalc">Check If I'm Suitable</button>
         </div>
     </section>
 
@@ -1399,8 +1450,8 @@ function gtag_report_conversion(url) {
         </div>
         </div>
     </div>
-    <button class="calc-fab" id="calcFab" type="button" aria-label="Check your candidacy">
-        Check&nbsp;Candidacy
+    <button class="calc-fab" id="calcFab" type="button" aria-label="Check if a hair transplant suits you">
+        Am&nbsp;I&nbsp;Suitable?
     </button>
 
 
@@ -1409,7 +1460,7 @@ function gtag_report_conversion(url) {
     <footer class="footer-slim">
         <div class="container">
             <div>© <span id="yr"></span> AK Clinics - All rights reserved</div>
-            <div><em>*One of India’s most trusted names for quality hair transplants in <?= esc($cityName) ?>.</em></div>
+            <div><em>AK Clinics, <?= esc($cityName) ?> · Hair transplant since 2008</em></div>
         </div>
     </footer>
 
@@ -1427,7 +1478,7 @@ function gtag_report_conversion(url) {
 
     <!-- ✅ jQuery Validation Plugin -->
     <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
-    <script defer src="https://unpkg.com/swiper@9/swiper-bundle.min.js"></script>
+    <script defer src="<?= esc($asset_base) ?>assets/swiper-bundle.min.js"></script>
     <script src="<?= esc($script_url) ?>"></script>
 
     
@@ -1448,7 +1499,12 @@ window.__LEAD_ATTRIBUTION_SERVER_TIME__ = <?= json_encode(date('c')) ?>;
 <script src="<?= esc(base_url('js/landing-forms.js')) ?>?v=thanks1"></script>
 <script src="<?= esc(base_url('js/landing-calculator.js')) ?>?v=thanks1"></script>
 <script type='text/javascript'>
+            /* Chat widget loads after first interaction or 5s */
+            (function(){var done=false;function go(){if(done)return;done=true;
             (function(I, L, T, i, c, k, s) {if(I.iticks) return;I.iticks = {host:c, settings:s, clientId:k, cdn:L, queue:[]};var h = T.head || T.documentElement;var e = T.createElement(i);var l = I.location;e.async = true;e.src = (L||c)+'/client/inject-v2.min.js';h.insertBefore(e, h.firstChild);I.iticks.call = function(a, b) {I.iticks.queue.push([a, b]);};})(window, 'https://cdn-v1.intelliticks.com/prod/common', document, 'script', 'https://app.intelliticks.com', 'kEEbS63MgGiojbePd_c', {});
+            }
+            ['scroll','touchstart','mousemove','keydown'].forEach(function(ev){window.addEventListener(ev,go,{once:true,passive:true});});
+            setTimeout(go,5000);})();
     </script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
