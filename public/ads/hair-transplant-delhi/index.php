@@ -42,11 +42,11 @@ label .opt{font-weight:400;color:var(--muted)}
 input,select{width:100%;padding:11px 12px;border:1px solid #cfd5e1;border-radius:8px;font-size:15px;background:#fff}
 .stages{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
 .stages input{display:none}
-.stages label img{display:block;margin:0 auto 4px;width:44px;height:46px;border-radius:6px;mix-blend-mode:multiply}
+.stages label img{display:block;margin:0 auto 4px;width:60px;height:64px;object-fit:contain;border-radius:6px}
 .stages .q{display:flex;align-items:center;justify-content:center;width:44px;height:46px;margin:0 auto 4px;border-radius:50%;background:#eef2fa;color:var(--navy);font-size:22px;font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .stages label svg{display:block;margin:0 auto}.stages .ns{display:block;font-size:11px;margin-top:-2px}
-.stages label{margin:0;border:1px solid #cfd5e1;border-radius:8px;padding:9px 2px;text-align:center;font-weight:600;font-size:13px;cursor:pointer}
+.stages label{margin:0;border:1px solid #cfd5e1;border-radius:8px;padding:9px 2px;text-align:center;font-weight:600;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:98px}
 .stages label svg{display:block;margin:0 auto 4px}
 .stages input:checked+label{border-color:var(--orange);background:#fff3e6}
 .form-note{font-size:12px;color:var(--muted);margin-top:8px}
