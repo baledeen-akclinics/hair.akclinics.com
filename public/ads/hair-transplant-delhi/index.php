@@ -509,8 +509,46 @@ document.querySelectorAll('.vid').forEach(function(v){v.addEventListener('click'
 })();
 function submitForm(e){
   e.preventDefault();
-  /* Developer: post to the existing CRM endpoint used by the current landing form, keeping UTM/gclid pass-through. */
-  e.target.innerHTML='<h2>Thank you</h2><p class="lead">Our hair expert will call you the same day (before 8 PM). You can also send your scalp photos on WhatsApp now.</p><a class="btn btn-wa" href="https://wa.akclinics.com/AKC5192">WhatsApp Your Photos</a>';
+  var form=e.target,btn=form.querySelector('button[type="submit"]'),orig=btn?btn.textContent:'';
+  if(btn){btn.disabled=true;btn.textContent='Submitting...';}
+  var qs=new URLSearchParams(location.search);
+  var stageEl=form.querySelector('[name="stage"]:checked');
+  var payload={
+    name:(form.querySelector('[name="name"]')||{}).value||'',
+    mobile:(form.querySelector('[name="mobile"]')||{}).value||'',
+    email:'',
+    city:'Delhi',
+    form_id:'estimate',
+    page_type:'hair-transplant',
+    location_slug:'delhi',
+    norwood_stage:stageEl?stageEl.value:'',
+    utm_source:qs.get('utm_source')||'',
+    utm_medium:qs.get('utm_medium')||'',
+    utm_campaign:qs.get('utm_campaign')||'',
+    utm_content:qs.get('utm_content')||'',
+    utm_term:qs.get('utm_term')||'',
+    gclid:qs.get('gclid')||'',
+    fbclid:qs.get('fbclid')||''
+  };
+  /* Posts to the same /landing/submit-lead endpoint and CRM pipeline used by the
+     existing hair-transplant/delhi landing page (CampaignLeadService), reusing
+     its existing page_type+location_slug combo so leads land in the same place. */
+  fetch('/landing/submit-lead',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload)
+  }).then(function(r){return r.json().catch(function(){return{};}).then(function(body){return{status:r.status,body:body};});})
+  .then(function(result){
+    if(result.body&&result.body.ok){
+      form.innerHTML='<h2>Thank you</h2><p class="lead">Our hair expert will call you the same day (before 8 PM). You can also send your scalp photos on WhatsApp now.</p><a class="btn btn-wa" href="https://wa.akclinics.com/AKC5192">WhatsApp Your Photos</a>';
+    }else{
+      alert((result.body&&result.body.message)||'Please check your details and try again.');
+      if(btn){btn.disabled=false;btn.textContent=orig;}
+    }
+  }).catch(function(){
+    alert('Unable to submit your request right now. Please try again later.');
+    if(btn){btn.disabled=false;btn.textContent=orig;}
+  });
   return false;
 }
 (function(){
