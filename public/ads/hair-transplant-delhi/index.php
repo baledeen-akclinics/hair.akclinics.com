@@ -218,7 +218,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#">AK <span>Clinics</span></a>
+    <a class="logo" href="#"><img src="/landing/hair-transplant/image/ak-logo.svg" alt="AK Clinics" height="36"></a>
     <div class="top-cta">
       <a class="btn btn-ghost btn-sm hide-m" href="tel:+917888835026">Call 078888 35026</a>
       <a class="btn btn-primary btn-sm" href="#estimate">Get My Graft Estimate</a>
@@ -290,32 +290,32 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
         <h3>Male pattern hair loss</h3><p class="tl">For men with a receding hairline, thinning on top or crown loss.</p>
         <h4>How we plan it</h4><ul><li>Your stage is checked on the Norwood scale (1–7)</li><li>Grafts are planned from your donor area at the back and sides</li><li>Hairline, top and crown are covered in the order that matters most to you</li><li>Done with Bio-FUE under local anaesthesia, as a day procedure</li></ul>
         <p class="fit">Most suited to: Norwood stage 3 and above, with a healthy donor area.</p>
-        <a class="btn btn-primary btn-sm" href="#estimate" data-interest="Male pattern hair loss">Check My Stage</a></div><figure class="tp-img"><img src="image/male-pattern-hair-loss.webp" alt="Doctor planning a male hair transplant at AK Clinics" loading="lazy"></figure>
+        <a class="btn btn-primary btn-sm" href="#estimate" data-interest="Male pattern hair loss">Check My Stage</a></div><figure class="tp-img"><img src="/ads/hair-transplant-delhi/image/male-pattern-hair-loss.webp" alt="Doctor planning a male hair transplant at AK Clinics" loading="lazy"></figure>
       </div><div class="tpanel" id="tp-hairline" role="tabpanel"><div class="tp-txt">
         <h3>Hairline restoration</h3><p class="tl">For a receding or uneven hairline.</p>
         <h4>How we plan it</h4><ul><li>Hairline shape and height planned to suit your age and face</li><li>Front line built with single-hair grafts for a softer look</li><li>Temples and corners planned so the result ages well</li></ul>
         <p class="fit">Most suited to: early recession (stage 2–3) or a hairline you want to lower or reshape.</p>
-        <a class="btn btn-primary btn-sm" href="#estimate" data-interest="Hairline restoration">Plan My Hairline</a></div><figure class="tp-img"><img src="image/hairline-restoration.webp" alt="Hairline restoration planning at AK Clinics" loading="lazy"></figure>
+        <a class="btn btn-primary btn-sm" href="#estimate" data-interest="Hairline restoration">Plan My Hairline</a></div><figure class="tp-img"><img src="/ads/hair-transplant-delhi/image/hairline-restoration.webp" alt="Hairline restoration planning at AK Clinics" loading="lazy"></figure>
       </div><div class="tpanel" id="tp-crown" role="tabpanel"><div class="tp-txt">
         <h3>Crown and top coverage</h3><p class="tl">For thinning at the top or a bald spot at the crown.</p>
         <h4>How we plan it</h4><ul><li>Grafts are spread to give the most visible coverage</li><li>Crown is planned keeping future hair loss in mind</li><li>May be combined with hairline work in one plan</li></ul>
         <p class="fit">Most suited to: top or crown thinning with enough donor grafts.</p>
-        <a class="btn btn-primary btn-sm" href="#estimate" data-interest="Crown and top coverage">Get Estimate</a></div><figure class="tp-img"><img src="image/crown-hair-transplant.webp" alt="Norwood stage 5 crown and top hair loss" loading="lazy"></figure>
+        <a class="btn btn-primary btn-sm" href="#estimate" data-interest="Crown and top coverage">Get Estimate</a></div><figure class="tp-img"><img src="/ads/hair-transplant-delhi/image/crown-hair-transplant.webp" alt="Norwood stage 5 crown and top hair loss" loading="lazy"></figure>
       </div><div class="tpanel" id="tp-beard" role="tabpanel"><div class="tp-txt">
         <h3>Beard and eyebrow</h3><p class="tl">For patchy or thin beards, moustaches and eyebrows.</p>
         <h4>How we plan it</h4><ul><li>Grafts placed at the angle and direction of natural facial hair</li><li>Density and shape agreed with you before the procedure</li><li>Eyebrow shape planned to suit your face</li></ul>
         <p class="fit">Most suited to: patchy beard growth or thin, uneven brows.</p>
-        <a class="btn btn-primary btn-sm" href="#estimate" data-interest="Beard and eyebrow">Get Estimate</a></div><figure class="tp-img"><img src="image/beard-transplant.webp" alt="Beard transplant at AK Clinics" loading="lazy"></figure>
+        <a class="btn btn-primary btn-sm" href="#estimate" data-interest="Beard and eyebrow">Get Estimate</a></div><figure class="tp-img"><img src="/ads/hair-transplant-delhi/image/beard-transplant.webp" alt="Beard transplant at AK Clinics" loading="lazy"></figure>
       </div><div class="tpanel" id="tp-female" role="tabpanel"><div class="tp-txt">
         <h3>Female hair loss</h3><p class="tl">For women with thinning or a widening parting.</p>
         <h4>How we plan it</h4><ul><li>The cause of hair loss is assessed first by a dermatologist</li><li>A transplant is suggested only if your type of hair loss suits it</li><li>Non-surgical options are discussed where they fit better</li></ul>
         <p class="fit">Most suited to: stable, localised thinning with a good donor area.</p>
-        <a class="btn btn-primary btn-sm" href="#estimate" data-interest="Female hair loss">Talk to an Expert</a></div><figure class="tp-img"><img src="image/female-hair-transplant.webp" alt="Female hair transplant planning" loading="lazy"></figure>
+        <a class="btn btn-primary btn-sm" href="#estimate" data-interest="Female hair loss">Talk to an Expert</a></div><figure class="tp-img"><img src="/ads/hair-transplant-delhi/image/female-hair-transplant.webp" alt="Female hair transplant planning" loading="lazy"></figure>
       </div><div class="tpanel" id="tp-corrective" role="tabpanel"><div class="tp-txt">
         <h3>Corrective transplant</h3><p class="tl">For results from an earlier procedure that need repair.</p>
         <h4>How we plan it</h4><ul><li>Previous scars, unnatural hairlines or low density are assessed</li><li>Remaining donor grafts are checked before planning</li><li>Repair is planned in steps where needed</li></ul>
         <p class="fit">Most suited to: people unhappy with a previous transplant.</p>
-        <a class="btn btn-primary btn-sm" href="#estimate" data-interest="Corrective transplant">Talk to an Expert</a></div><figure class="tp-img"><img src="image/corrective-hair-transplant.webp" alt="Hair transplant results at AK Clinics" loading="lazy"></figure>
+        <a class="btn btn-primary btn-sm" href="#estimate" data-interest="Corrective transplant">Talk to an Expert</a></div><figure class="tp-img"><img src="/ads/hair-transplant-delhi/image/corrective-hair-transplant.webp" alt="Hair transplant results at AK Clinics" loading="lazy"></figure>
       </div></div>
     <p class="note">Suitability is confirmed by a doctor at your clinic consultation.</p>
   </div>
@@ -388,7 +388,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
   <div class="wrap">
     <h2 class="sec">Watch: Real Patients, Procedures and Doctor Insights</h2>
     <p class="sec-lead">Patient stories, behind-the-scenes procedure clips, results and our doctors explaining your options.</p>
-    <div class="reels"><div class="reel"><video preload="none" controls playsinline><source src="video/delhi-patient-testimonial.mp4" type="video/mp4"></video></div><div class="reel"><video preload="none" controls playsinline><source src="video/Sukhraj-patient-testimonials.mp4" type="video/mp4"></video></div><div class="reel"><video preload="none" controls playsinline><source src="video/melbourne-patient-testimonial.mp4" type="video/mp4"></video></div><div class="reel"><video preload="none" controls playsinline><source src="video/grade-4-hair-transplant-case-study.mp4" type="video/mp4"></video></div><div class="reel"><video preload="none" controls playsinline><source src="video/hair-line-design-bts-canadian-crickter-ravinder-pal.mp4" type="video/mp4"></video></div><div class="reel"><video preload="none" controls playsinline><source src="video/surgery-bts.mp4" type="video/mp4"></video></div><div class="reel"><video preload="none" controls playsinline><source src="video/bts.mp4" type="video/mp4"></video></div></div>
+    <div class="reels"><div class="reel"><video preload="none" controls playsinline><source src="/ads/hair-transplant-delhi/video/delhi-patient-testimonial.mp4" type="video/mp4"></video></div><div class="reel"><video preload="none" controls playsinline><source src="/ads/hair-transplant-delhi/video/Sukhraj-patient-testimonials.mp4" type="video/mp4"></video></div><div class="reel"><video preload="none" controls playsinline><source src="/ads/hair-transplant-delhi/video/melbourne-patient-testimonial.mp4" type="video/mp4"></video></div><div class="reel"><video preload="none" controls playsinline><source src="/ads/hair-transplant-delhi/video/grade-4-hair-transplant-case-study.mp4" type="video/mp4"></video></div><div class="reel"><video preload="none" controls playsinline><source src="/ads/hair-transplant-delhi/video/hair-line-design-bts-canadian-crickter-ravinder-pal.mp4" type="video/mp4"></video></div><div class="reel"><video preload="none" controls playsinline><source src="/ads/hair-transplant-delhi/video/surgery-bts.mp4" type="video/mp4"></video></div><div class="reel"><video preload="none" controls playsinline><source src="/ads/hair-transplant-delhi/video/bts.mp4" type="video/mp4"></video></div></div>
     <p class="note"><a href="#estimate">Get your free graft estimate →</a> · Free online consult with our hair experts.</p>
   </div>
 </section>
