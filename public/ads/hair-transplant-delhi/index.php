@@ -260,11 +260,11 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
       <input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile" required>
       <label>Which looks closest to your hair loss?</label>
       <div class="stages">
-        <input type="radio" name="stage" id="st1" value="1-2" required><label for="st1"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-1.webp" alt="Stage 1–2 hair loss" loading="lazy" width="44" height="46"><span class="sr">Stage 1–2</span></label>
+        <input type="radio" name="stage" id="st1" value="1-2" required><label for="st1"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-3.webp" alt="Stage 1–2 hair loss" loading="lazy" width="44" height="46"><span class="sr">Stage 1–2</span></label>
         <input type="radio" name="stage" id="st3" value="3"><label for="st3"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-2.webp" alt="Stage 3 hair loss" loading="lazy" width="44" height="46"><span class="sr">Stage 3</span></label>
-        <input type="radio" name="stage" id="st4" value="4"><label for="st4"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-3.webp" alt="Stage 4 hair loss" loading="lazy" width="44" height="46"><span class="sr">Stage 4</span></label>
-        <input type="radio" name="stage" id="st5" value="5"><label for="st5"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-4.webp" alt="Stage 5 hair loss" loading="lazy" width="44" height="46"><span class="sr">Stage 5</span></label>
-        <input type="radio" name="stage" id="st6" value="6-7"><label for="st6"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-5.webp" alt="Stage 6–7 hair loss" loading="lazy" width="44" height="46"><span class="sr">Stage 6–7</span></label>
+        <input type="radio" name="stage" id="st4" value="4"><label for="st4"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-1.webp" alt="Stage 4 hair loss" loading="lazy" width="44" height="46"><span class="sr">Stage 4</span></label>
+        <input type="radio" name="stage" id="st5" value="5"><label for="st5"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-5.webp" alt="Stage 5 hair loss" loading="lazy" width="44" height="46"><span class="sr">Stage 5</span></label>
+        <input type="radio" name="stage" id="st6" value="6-7"><label for="st6"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-4.webp" alt="Stage 6–7 hair loss" loading="lazy" width="44" height="46"><span class="sr">Stage 6–7</span></label>
         <input type="radio" name="stage" id="st0" value="not-sure"><label for="st0"><span class="q">?</span><span class="ns">Not sure</span></label>
       </div>
       <label for="timeline">When are you planning treatment?</label>
