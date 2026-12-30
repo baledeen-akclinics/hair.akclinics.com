@@ -267,10 +267,6 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
         <input type="radio" name="stage" id="st6" value="6-7"><label for="st6"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-4.webp" alt="Stage 6–7 hair loss" loading="lazy" width="44" height="46"><span class="sr">Stage 6–7</span></label>
         <input type="radio" name="stage" id="st0" value="not-sure"><label for="st0"><span class="q">?</span><span class="ns">Not sure</span></label>
       </div>
-      <label class="consent-label" style="display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;cursor:pointer;color:#444;margin:4px 0">
-        <input type="checkbox" name="contact_consent" value="1" required style="margin-top:3px;flex-shrink:0">
-        <span>I agree to be contacted by AK Clinics via call, SMS, WhatsApp, or email regarding my enquiry.</span>
-      </label>
       <button class="btn btn-primary" type="submit">Get My Free Estimate</button>
       <p class="form-note">Our hair expert will call you the same day (before 8 PM). Your details stay with AK Clinics.</p>
     </form>
@@ -509,7 +505,6 @@ function submitForm(e){
   if(btn){btn.disabled=true;btn.textContent='Submitting...';}
   var qs=new URLSearchParams(location.search);
   var stageEl=form.querySelector('[name="stage"]:checked');
-  var consentEl=form.querySelector('[name="contact_consent"]');
   var payload={
     name:(form.querySelector('[name="name"]')||{}).value||'',
     mobile:(form.querySelector('[name="mobile"]')||{}).value||'',
@@ -518,7 +513,7 @@ function submitForm(e){
     form_id:'lead_otp',
     page_type:'hair-transplant',
     location_slug:'delhi',
-    contact_consent:(consentEl&&consentEl.checked)?1:0,
+    contact_consent:1,
     norwood_stage:stageEl?stageEl.value:'',
     utm_source:qs.get('utm_source')||'',
     utm_medium:qs.get('utm_medium')||'',
