@@ -43,6 +43,23 @@ function gtag_report_conversion(url) {
 }
 </script>
 
+<!-- Meta Pixel (AK Clinic CRM dataset, 862717243577837) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '862717243577837');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=862717243577837&ev=PageView&noscript=1"
+/></noscript>
+
 <style>
 :root{--navy:#14213d;--orange:#f28c28;--ink:#1d2433;--muted:#5b6475;--bg:#f7f8fb;--line:#e3e6ee;--green:#1f9d55}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -576,6 +593,7 @@ function submitForm(e){
       var thanksUrl='/thank-you?back='+encodeURIComponent(location.pathname);
       if(typeof gtag_report_conversion==='function'){try{gtag_report_conversion(thanksUrl);}catch(e){}}
       if(typeof gtag==='function'){try{gtag('event','lead_submission');}catch(e){}}
+      if(typeof fbq==='function'){try{fbq('track','Lead');}catch(e){}}
       window.location.href=thanksUrl;
     }else{
       alert((result.body&&result.body.message)||'Please check your details and try again.');
