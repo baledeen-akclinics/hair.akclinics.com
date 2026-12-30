@@ -194,7 +194,7 @@ footer{padding:22px 0;font-size:13px;color:var(--muted);text-align:center}
 
  .stages{grid-template-columns:repeat(3,1fr)}
  .top-cta .hide-m{display:none}
- .sticky{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line)}
+ .sticky{display:grid;grid-template-columns:repeat(2,1fr);position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line)}
  .sticky a{padding:14px 0;text-align:center;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--navy)}
  .sticky a.wa{color:#128C7E}
  .sticky a.est{background:var(--orange);color:#fff}
@@ -468,7 +468,6 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
 <nav class="sticky">
   <a href="tel:+917888835026"><svg width="18" height="18" viewBox="0 0 24 24" fill="#14213d" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call Now</a>
   <a class="wa" href="https://wa.akclinics.com/AKC5192" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>WhatsApp</a>
-  <a class="est" href="#estimate">Get Estimate</a>
 </nav>
 
 <script>
@@ -518,7 +517,7 @@ function submitForm(e){
     mobile:(form.querySelector('[name="mobile"]')||{}).value||'',
     email:'',
     city:'Delhi',
-    form_id:'estimate',
+    form_id:'lead_otp',
     page_type:'hair-transplant',
     location_slug:'delhi',
     norwood_stage:stageEl?stageEl.value:'',
