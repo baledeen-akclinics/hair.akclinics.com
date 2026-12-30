@@ -5,6 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hair Transplant in South Delhi | AK Clinics GK-1</title>
 <meta name="description" content="Hair transplant in South Delhi at AK Clinics, GK-1. Founded by Dr Kapil Dua and Dr Aman Dua. From ₹60,000. Free online consultation with our hair expert and graft estimate from photos.">
+
+<!-- Google Ads / GA4 - same tags as the other /landing/* pages -->
+<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+<script defer src="https://www.googletagmanager.com/gtag/js?id=G-LV9XNCGB6Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  (function initAnalytics(){
+    function runConfig(){
+      var baseCfg = { send_page_view: false, transport_type: 'beacon' };
+      gtag('js', new Date());
+      gtag('config', 'AW-1014342854', baseCfg);   // Google Ads
+      gtag('config', 'G-LV9XNCGB6Q', baseCfg);    // GA4 (primary)
+      gtag('config', 'G-1C8G5MSX42', baseCfg);    // GA4 (secondary, if used)
+      window.addEventListener('load', function(){ gtag('event', 'page_view'); }, { once: true });
+    }
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(runConfig, { timeout: 3000 });
+    } else {
+      setTimeout(runConfig, 1500);
+    }
+  })();
+</script>
+<script>
+function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-1014342854/vP56COnJqXMQxsnW4wM',
+      // 'event_callback': callback
+  });
+  return false;
+}
+</script>
+
 <style>
 :root{--navy:#14213d;--orange:#f28c28;--ink:#1d2433;--muted:#5b6475;--bg:#f7f8fb;--line:#e3e6ee;--green:#1f9d55}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -533,9 +571,12 @@ function submitForm(e){
   }).then(function(r){return r.json().catch(function(){return{};}).then(function(body){return{status:r.status,body:body};});})
   .then(function(result){
     if(result.body&&result.body.ok){
-      /* Redirect to the site's real /thank-you page, same as the other
-         landing pages, instead of an inline message. */
-      window.location.href='/thank-you?back='+encodeURIComponent(location.pathname);
+      /* Fire the Google Ads conversion event, then redirect to the site's
+         real /thank-you page, same as the other landing pages. */
+      var thanksUrl='/thank-you?back='+encodeURIComponent(location.pathname);
+      if(typeof gtag_report_conversion==='function'){try{gtag_report_conversion(thanksUrl);}catch(e){}}
+      if(typeof gtag==='function'){try{gtag('event','lead_submission');}catch(e){}}
+      window.location.href=thanksUrl;
     }else{
       alert((result.body&&result.body.message)||'Please check your details and try again.');
       if(btn){btn.disabled=false;btn.textContent=orig;}
