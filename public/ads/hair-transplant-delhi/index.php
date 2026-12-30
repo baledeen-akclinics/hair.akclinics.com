@@ -533,7 +533,9 @@ function submitForm(e){
   }).then(function(r){return r.json().catch(function(){return{};}).then(function(body){return{status:r.status,body:body};});})
   .then(function(result){
     if(result.body&&result.body.ok){
-      form.innerHTML='<h2>Thank you</h2><p class="lead">Our hair expert will call you the same day (before 8 PM). You can also send your scalp photos on WhatsApp now.</p><a class="btn btn-wa" href="https://wa.akclinics.com/AKC5192">WhatsApp Your Photos</a>';
+      /* Redirect to the site's real /thank-you page, same as the other
+         landing pages, instead of an inline message. */
+      window.location.href='/thank-you?back='+encodeURIComponent(location.pathname);
     }else{
       alert((result.body&&result.body.message)||'Please check your details and try again.');
       if(btn){btn.disabled=false;btn.textContent=orig;}
