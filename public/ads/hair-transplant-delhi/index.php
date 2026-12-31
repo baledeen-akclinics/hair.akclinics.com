@@ -5,6 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hair Transplant in South Delhi | AK Clinics GK-1</title>
 <meta name="description" content="Hair transplant in South Delhi at AK Clinics, GK-1. Founded by Dr Kapil Dua and Dr Aman Dua. From ₹60,000. Free online consultation with our hair expert and graft estimate from photos.">
+
+<!-- Google Ads / GA4 - same tags as the other /landing/* pages -->
+<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+<script defer src="https://www.googletagmanager.com/gtag/js?id=G-LV9XNCGB6Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  (function initAnalytics(){
+    function runConfig(){
+      var baseCfg = { send_page_view: false, transport_type: 'beacon' };
+      gtag('js', new Date());
+      gtag('config', 'AW-1014342854', baseCfg);   // Google Ads
+      gtag('config', 'G-LV9XNCGB6Q', baseCfg);    // GA4 (primary)
+      gtag('config', 'G-1C8G5MSX42', baseCfg);    // GA4 (secondary, if used)
+      window.addEventListener('load', function(){ gtag('event', 'page_view'); }, { once: true });
+    }
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(runConfig, { timeout: 3000 });
+    } else {
+      setTimeout(runConfig, 1500);
+    }
+  })();
+</script>
+<script>
+function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-1014342854/vP56COnJqXMQxsnW4wM',
+      // 'event_callback': callback
+  });
+  return false;
+}
+</script>
+
+<!-- Meta Pixel (AK Clinic CRM dataset, 862717243577837) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '862717243577837');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=862717243577837&ev=PageView&noscript=1"
+/></noscript>
+
 <style>
 :root{--navy:#14213d;--orange:#f28c28;--ink:#1d2433;--muted:#5b6475;--bg:#f7f8fb;--line:#e3e6ee;--green:#1f9d55}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -194,7 +249,7 @@ footer{padding:22px 0;font-size:13px;color:var(--muted);text-align:center}
 
  .stages{grid-template-columns:repeat(3,1fr)}
  .top-cta .hide-m{display:none}
- .sticky{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line)}
+ .sticky{display:grid;grid-template-columns:repeat(2,1fr);position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line)}
  .sticky a{padding:14px 0;text-align:center;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--navy)}
  .sticky a.wa{color:#128C7E}
  .sticky a.est{background:var(--orange);color:#fff}
@@ -267,13 +322,6 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
         <input type="radio" name="stage" id="st6" value="6-7"><label for="st6"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-4.webp" alt="Stage 6–7 hair loss" loading="lazy" width="44" height="46"><span class="sr">Stage 6–7</span></label>
         <input type="radio" name="stage" id="st0" value="not-sure"><label for="st0"><span class="q">?</span><span class="ns">Not sure</span></label>
       </div>
-      <label for="timeline">When are you planning treatment?</label>
-      <select id="timeline" name="timeline" required>
-        <option value="">Select</option>
-        <option>This month</option>
-        <option>Within 1–3 months</option>
-        <option>Just exploring</option>
-      </select>
       <button class="btn btn-primary" type="submit">Get My Free Estimate</button>
       <p class="form-note">Our hair expert will call you the same day (before 8 PM). Your details stay with AK Clinics.</p>
     </form>
@@ -468,7 +516,6 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
 <nav class="sticky">
   <a href="tel:+917888835026"><svg width="18" height="18" viewBox="0 0 24 24" fill="#14213d" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call Now</a>
   <a class="wa" href="https://wa.akclinics.com/AKC5192" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>WhatsApp</a>
-  <a class="est" href="#estimate">Get Estimate</a>
 </nav>
 
 <script>
@@ -518,9 +565,10 @@ function submitForm(e){
     mobile:(form.querySelector('[name="mobile"]')||{}).value||'',
     email:'',
     city:'Delhi',
-    form_id:'estimate',
+    form_id:'lead_otp',
     page_type:'hair-transplant',
     location_slug:'delhi',
+    contact_consent:1,
     norwood_stage:stageEl?stageEl.value:'',
     utm_source:qs.get('utm_source')||'',
     utm_medium:qs.get('utm_medium')||'',
@@ -540,7 +588,13 @@ function submitForm(e){
   }).then(function(r){return r.json().catch(function(){return{};}).then(function(body){return{status:r.status,body:body};});})
   .then(function(result){
     if(result.body&&result.body.ok){
-      form.innerHTML='<h2>Thank you</h2><p class="lead">Our hair expert will call you the same day (before 8 PM). You can also send your scalp photos on WhatsApp now.</p><a class="btn btn-wa" href="https://wa.akclinics.com/AKC5192">WhatsApp Your Photos</a>';
+      /* Fire the Google Ads conversion event, then redirect to the site's
+         real /thank-you page, same as the other landing pages. */
+      var thanksUrl='/thank-you?back='+encodeURIComponent(location.pathname);
+      if(typeof gtag_report_conversion==='function'){try{gtag_report_conversion(thanksUrl);}catch(e){}}
+      if(typeof gtag==='function'){try{gtag('event','lead_submission');}catch(e){}}
+      if(typeof fbq==='function'){try{fbq('track','Lead');}catch(e){}}
+      window.location.href=thanksUrl;
     }else{
       alert((result.body&&result.body.message)||'Please check your details and try again.');
       if(btn){btn.disabled=false;btn.textContent=orig;}
