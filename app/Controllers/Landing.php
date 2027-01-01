@@ -162,6 +162,7 @@ class Landing extends BaseController
         $descriptionParts = array_filter([
             ($context['service'] ?? 'Hair transplant') . ' enquiry from ' . ($cityForApi !== '' ? $cityForApi : 'website'),
             ! empty($input['norwood_stage']) ? 'Norwood stage: ' . $input['norwood_stage'] : null,
+            ! empty($input['lp']) ? 'LP variant: ' . $input['lp'] : null,
             $pageType === 'hair-transplant-brand' ? 'Brand page lead' : null,
         ]);
 
