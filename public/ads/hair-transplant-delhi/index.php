@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hair Transplant in South Delhi | AK Clinics GK-1</title>
 <meta name="description" content="Hair transplant in South Delhi at AK Clinics, GK-1. Founded by Dr Kapil Dua and Dr Aman Dua. From ₹60,000. Free online consultation with our hair expert and graft estimate from photos.">
+<meta name="robots" content="noindex,follow">
 
 <!-- Google Ads / GA4 - same tags as the other /landing/* pages -->
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
