@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hair Transplant in South Delhi | AK Clinics GK-1</title>
-<meta name="description" content="Hair transplant in South Delhi at AK Clinics, GK-1. Founded by Dr Kapil Dua and Dr Aman Dua. From ₹60,000. Free online consultation with our hair expert and graft estimate from photos.">
+<meta name="description" content="Hair transplant in South Delhi at AK Clinics, GK-1. Founded by Dr Kapil Dua and Dr Aman Dua. From ₹60,000. Free online consultation with our Patient Advisors and graft estimate from photos.">
 <meta name="robots" content="noindex,follow">
 
 <!-- Google Ads / GA4 - same tags as the other /landing/* pages -->
@@ -385,7 +385,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
     <h2 class="sec" data-v="proc">Your Hair Transplant Journey, Step by Step</h2>
     <p class="sec-lead">You know the plan and the final cost before any procedure.</p>
     <ol class="steps">
-      <li><b>Free online consultation</b>Our hair expert calls you, understands your hair loss and asks for 3 scalp photos.</li>
+      <li><b>Free online consultation</b>Our Patient Advisors call you, understand your hair loss and ask for 3 scalp photos.</li>
       <li><b>Graft estimate</b>You receive an estimated graft range and cost range on WhatsApp.</li>
       <li><b>Clinic consultation</b>A qualified doctor from our team examines your scalp and donor area and confirms if a transplant suits you.</li>
       <li><b>Your plan</b>Hairline design, graft count and final cost are agreed before any procedure.</li>
@@ -447,7 +447,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
     <h2 class="sec">Watch: Real Patients, Procedures and Doctor Insights</h2>
     <p class="sec-lead">Patient stories, behind-the-scenes procedure clips, results and our doctors explaining your options.</p>
     <div class="reels"><div class="reel"><video preload="metadata" controls playsinline><source src="/ads/hair-transplant-delhi/video/delhi-patient-testimonial.mp4" type="video/mp4"></video></div><div class="reel"><video preload="metadata" controls playsinline><source src="/ads/hair-transplant-delhi/video/Sukhraj-patient-testimonials.mp4" type="video/mp4"></video></div><div class="reel"><video preload="metadata" controls playsinline><source src="/ads/hair-transplant-delhi/video/melbourne-patient-testimonial.mp4" type="video/mp4"></video></div><div class="reel"><video preload="metadata" controls playsinline><source src="/ads/hair-transplant-delhi/video/grade-4-hair-transplant-case-study.mp4" type="video/mp4"></video></div><div class="reel"><video preload="metadata" controls playsinline><source src="/ads/hair-transplant-delhi/video/hair-line-design-bts-canadian-crickter-ravinder-pal.mp4" type="video/mp4"></video></div><div class="reel"><video preload="metadata" controls playsinline><source src="/ads/hair-transplant-delhi/video/surgery-bts.mp4" type="video/mp4"></video></div><div class="reel"><video preload="metadata" controls playsinline><source src="/ads/hair-transplant-delhi/video/bts.mp4" type="video/mp4"></video></div></div>
-    <p class="note"><a href="#estimate">Get your free graft estimate →</a> · Free online consult with our hair experts.</p>
+    <p class="note"><a href="#estimate">Get your free graft estimate →</a> · Free online consult with our Patient Advisors.</p>
   </div>
 </section>
 
@@ -483,7 +483,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
 <section class="alt">
   <div class="wrap">
     <h2 class="sec" data-v="faq">Hair Transplant in Delhi: Common Questions</h2>
-    <details><summary>How much does a hair transplant cost in Delhi?</summary><p>It starts from ₹60,000. The final cost depends on the grafts you need and is confirmed after your clinic consultation.</p></details><details><summary>Is the online consultation free?</summary><p>Yes. A call or WhatsApp chat with our hair expert, including a graft estimate from your photos, is free, while the doctor consultation is paid.</p></details><details><summary>Am I a suitable candidate?</summary><p>That depends on your hair-loss stage, donor area and health. A doctor from our team confirms suitability at your clinic consultation.</p></details><details><summary>Does it hurt?</summary><p>The procedure is done under local anaesthesia. Most people feel some discomfort from the injections; your doctor will explain what to expect.</p></details><details><summary>How long is recovery?</summary><p>Most people return to desk work within a few days. Your doctor gives you a personal aftercare plan.</p></details>
+    <details><summary>How much does a hair transplant cost in Delhi?</summary><p>It starts from ₹60,000. The final cost depends on the grafts you need and is confirmed after your clinic consultation.</p></details><details><summary>Is the online consultation free?</summary><p>Yes. A call or WhatsApp chat with our Patient Advisors, including a graft estimate from your photos, is free, while the doctor consultation is paid.</p></details><details><summary>Am I a suitable candidate?</summary><p>That depends on your hair-loss stage, donor area and health. A doctor from our team confirms suitability at your clinic consultation.</p></details><details><summary>Does it hurt?</summary><p>The procedure is done under local anaesthesia. Most people feel some discomfort from the injections; your doctor will explain what to expect.</p></details><details><summary>How long is recovery?</summary><p>Most people return to desk work within a few days. Your doctor gives you a personal aftercare plan.</p></details>
     <div class="more" id="more-faq"><details><summary>When will I see results?</summary><p>Growth is gradual. Early growth is usually seen after a few months, and the full result takes around a year. Results vary.</p></details><details><summary>What is Bio-FUE?</summary><p>AK Clinics' trademarked technique, developed by Dr Kapil Dua and Dr Aman Dua, based on FUE.</p></details><details><summary>Can women get a hair transplant?</summary><p>Some types of female hair loss can be treated with a transplant. A doctor assesses this first.</p></details><details><summary>What is the right age?</summary><p>Your doctor considers how stable your hair loss is before recommending a transplant.</p></details><details><summary>Where is the clinic?</summary><p>M-20, GK-I, Near M Block Market, Delhi 110048.</p></details><details><summary>Do you see patients from outside South Delhi?</summary><p>Yes — along with South Delhi, we regularly see patients from Noida, Gurgaon, Hauz Khas, Khan Market, Saket, Lajpat Nagar and other nearby areas of Delhi-NCR. Start with a free online consultation and we'll help you plan your visit.</p></details></div>
     <p style="text-align:center;margin-top:12px"><button class="btn btn-ghost btn-sm" type="button" onclick="this.parentNode.remove();document.getElementById('more-faq').classList.add('show')">View more questions</button></p>
   </div>
@@ -514,7 +514,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
 <section class="final">
   <div class="wrap">
     <h2 data-v="final">Start With a Free Consult with Our Hair Experts</h2>
-    <p>Share 3 scalp photos on WhatsApp. Our hair expert will call you the same day with your graft estimate.</p>
+    <p>Share 3 scalp photos on WhatsApp. Our Patient Advisors will call you the same day with your graft estimate.</p>
     <a class="btn btn-primary" href="#estimate">Get My Graft Estimate</a>
     <a class="btn btn-wa" href="https://wa.akclinics.com/AKC5192" target="_blank" rel="noopener">WhatsApp Your Photos</a>
     <small>Results vary from person to person.</small>
