@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hair Transplant in South Delhi | AK Clinics GK-1</title>
 <meta name="description" content="Hair transplant in South Delhi at AK Clinics, GK-1. Founded by Dr Kapil Dua and Dr Aman Dua. From ₹60,000. Free online consultation with our hair expert and graft estimate from photos.">
+<meta name="robots" content="noindex,follow">
 
 <!-- Google Ads / GA4 - same tags as the other /landing/* pages -->
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
@@ -59,6 +60,15 @@ fbq('track', 'PageView');
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=862717243577837&ev=PageView&noscript=1"
 /></noscript>
+
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "1025mf9lv6c");
+</script>
 
 <style>
 :root{--navy:#14213d;--orange:#f28c28;--ink:#1d2433;--muted:#5b6475;--bg:#f7f8fb;--line:#e3e6ee;--green:#1f9d55}
@@ -315,11 +325,11 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
       <input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile" required>
       <label>Which looks closest to your hair loss?</label>
       <div class="stages">
-        <input type="radio" name="stage" id="st1" value="1-2" required><label for="st1"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-3.webp" alt="Stage 1–2 hair loss" loading="lazy" width="44" height="46"><span class="sr">Stage 1–2</span></label>
-        <input type="radio" name="stage" id="st3" value="3"><label for="st3"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-2.webp" alt="Stage 3 hair loss" loading="lazy" width="44" height="46"><span class="sr">Stage 3</span></label>
-        <input type="radio" name="stage" id="st4" value="4"><label for="st4"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-1.webp" alt="Stage 4 hair loss" loading="lazy" width="44" height="46"><span class="sr">Stage 4</span></label>
-        <input type="radio" name="stage" id="st5" value="5"><label for="st5"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-5.webp" alt="Stage 5 hair loss" loading="lazy" width="44" height="46"><span class="sr">Stage 5</span></label>
-        <input type="radio" name="stage" id="st6" value="6-7"><label for="st6"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-4.webp" alt="Stage 6–7 hair loss" loading="lazy" width="44" height="46"><span class="sr">Stage 6–7</span></label>
+        <input type="radio" name="stage" id="st1" value="1-2" required><label for="st1"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-3.webp" alt="Stage 1–2 hair loss" loading="lazy" width="60" height="64"><span class="sr">Stage 1–2</span></label>
+        <input type="radio" name="stage" id="st3" value="3"><label for="st3"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-2.webp" alt="Stage 3 hair loss" loading="lazy" width="60" height="64"><span class="sr">Stage 3</span></label>
+        <input type="radio" name="stage" id="st4" value="4"><label for="st4"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-1.webp" alt="Stage 4 hair loss" loading="lazy" width="60" height="64"><span class="sr">Stage 4</span></label>
+        <input type="radio" name="stage" id="st5" value="5"><label for="st5"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-5.webp" alt="Stage 5 hair loss" loading="lazy" width="60" height="64"><span class="sr">Stage 5</span></label>
+        <input type="radio" name="stage" id="st6" value="6-7"><label for="st6"><img src="/ads/hair-transplant-delhi/image/hair-loss-type-4.webp" alt="Stage 6–7 hair loss" loading="lazy" width="60" height="64"><span class="sr">Stage 6–7</span></label>
         <input type="radio" name="stage" id="st0" value="not-sure"><label for="st0"><span class="q">?</span><span class="ns">Not sure</span></label>
       </div>
       <button class="btn btn-primary" type="submit">Get My Free Estimate</button>
@@ -570,6 +580,7 @@ function submitForm(e){
     location_slug:'delhi',
     contact_consent:1,
     norwood_stage:stageEl?stageEl.value:'',
+    lp:(document.getElementById('lp-field')||{}).value||'',
     utm_source:qs.get('utm_source')||'',
     utm_medium:qs.get('utm_medium')||'',
     utm_campaign:qs.get('utm_campaign')||'',
@@ -620,6 +631,15 @@ function submitForm(e){
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
 document.querySelectorAll('.reel video').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('.reel video').forEach(function(o){if(o!==v)o.pause()})})});
+
+/* Track Call / WhatsApp clicks as micro-conversions (previously untracked) */
+document.querySelectorAll('a[href^="tel:"], a[href*="wa.akclinics.com"]').forEach(function(a){
+  a.addEventListener('click',function(){
+    var channel=a.getAttribute('href').indexOf('tel:')===0?'call':'whatsapp';
+    if(typeof gtag==='function'){try{gtag('event','contact',{method:channel});}catch(e){}}
+    if(typeof fbq==='function'){try{fbq('track','Contact');}catch(e){}}
+  });
+});
 </script>
 </body>
 </html>
