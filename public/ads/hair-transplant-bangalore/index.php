@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hair Transplant in Bangalore | AK Clinics</title>
-<meta name="description" content="Hair transplant in Bangalore at AK Clinics, Indiranagar. Founded by Dr Kapil Dua and Dr Aman Dua. From ₹60,000. Free online consultation with our hair expert and graft estimate from photos.">
+<meta name="description" content="Hair transplant in Bangalore at AK Clinics, Indiranagar. Founded by Dr Kapil Dua and Dr Aman Dua. From ₹60,000. Free online consultation with our Patient Advisors and graft estimate from photos.">
 <meta name="robots" content="noindex,follow">
 
 <!-- Google Ads / GA4 - same tags as the other /landing/* pages -->
@@ -305,7 +305,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
         <li>From ₹60,000 · final cost depends on grafts needed</li>
       </ul>
       <div class="offer">
-        <b>Free online consultation with our hair expert</b> – on call or WhatsApp. Share 3 scalp photos and get your graft estimate.
+        <b>Free online consultation with our Patient Advisors</b> – on call or WhatsApp. Share 3 scalp photos and get your graft estimate.
       </div>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#estimate">Get My Graft Estimate</a>
@@ -316,7 +316,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
 
     <form class="card-form" id="estimate" method="post" action="#" onsubmit="return submitForm(event)">
       <h2 data-v="formh">Get Your Graft Estimate</h2>
-      <p class="lead">Free online consultation with our hair expert.</p>
+      <p class="lead">Free online consultation with our Patient Advisors.</p>
       <input type="hidden" name="interest" id="interest" value="General">
       <input type="hidden" name="lp" id="lp-field" value="">
       <label for="name">Full name</label>
@@ -333,7 +333,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
         <input type="radio" name="stage" id="st0" value="not-sure"><label for="st0"><span class="q">?</span><span class="ns">Not sure</span></label>
       </div>
       <button class="btn btn-primary" type="submit">Get My Free Estimate</button>
-      <p class="form-note">Our hair expert will call you the same day (before 8 PM). Your details stay with AK Clinics.</p>
+      <p class="form-note">Our patient advisors may contact you via call, SMS, WhatsApp, or email regarding your enquiry.</p>
     </form>
   </div>
 </section>
@@ -385,7 +385,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
     <h2 class="sec" data-v="proc">Your Hair Transplant Journey, Step by Step</h2>
     <p class="sec-lead">You know the plan and the final cost before any procedure.</p>
     <ol class="steps">
-      <li><b>Free online consultation</b>Our hair expert calls you, understands your hair loss and asks for 3 scalp photos.</li>
+      <li><b>Free online consultation</b>Our Patient Advisors call you, understand your hair loss and ask for 3 scalp photos.</li>
       <li><b>Graft estimate</b>You receive an estimated graft range and cost range on WhatsApp.</li>
       <li><b>Clinic consultation</b>A qualified doctor from our team examines your scalp and donor area and confirms if a transplant suits you.</li>
       <li><b>Your plan</b>Hairline design, graft count and final cost are agreed before any procedure.</li>
@@ -447,7 +447,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
     <h2 class="sec">Watch: Real Patients, Procedures and Doctor Insights</h2>
     <p class="sec-lead">Patient stories, behind-the-scenes procedure clips, results and our doctors explaining your options.</p>
     <div class="reels"><div class="reel"><video preload="metadata" controls playsinline><source src="/ads/hair-transplant-delhi/video/delhi-patient-testimonial.mp4" type="video/mp4"></video></div><div class="reel"><video preload="metadata" controls playsinline><source src="/ads/hair-transplant-delhi/video/Sukhraj-patient-testimonials.mp4" type="video/mp4"></video></div><div class="reel"><video preload="metadata" controls playsinline><source src="/ads/hair-transplant-delhi/video/melbourne-patient-testimonial.mp4" type="video/mp4"></video></div><div class="reel"><video preload="metadata" controls playsinline><source src="/ads/hair-transplant-delhi/video/grade-4-hair-transplant-case-study.mp4" type="video/mp4"></video></div><div class="reel"><video preload="metadata" controls playsinline><source src="/ads/hair-transplant-delhi/video/hair-line-design-bts-canadian-crickter-ravinder-pal.mp4" type="video/mp4"></video></div><div class="reel"><video preload="metadata" controls playsinline><source src="/ads/hair-transplant-delhi/video/surgery-bts.mp4" type="video/mp4"></video></div><div class="reel"><video preload="metadata" controls playsinline><source src="/ads/hair-transplant-delhi/video/bts.mp4" type="video/mp4"></video></div></div>
-    <p class="note"><a href="#estimate">Get your free graft estimate →</a> · Free online consult with our hair experts.</p>
+    <p class="note"><a href="#estimate">Get your free graft estimate →</a> · Free online consult with our Patient Advisors.</p>
   </div>
 </section>
 
@@ -483,8 +483,8 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
 <section class="alt">
   <div class="wrap">
     <h2 class="sec" data-v="faq">Hair Transplant in Bangalore: Common Questions</h2>
-    <details><summary>How much does a hair transplant cost in Bangalore?</summary><p>It starts from ₹60,000. The final cost depends on the grafts you need and is confirmed after your clinic consultation.</p></details><details><summary>Is the online consultation free?</summary><p>Yes. A call or WhatsApp chat with our hair expert, including a graft estimate from your photos, is free, while the doctor consultation is paid.</p></details><details><summary>Am I a suitable candidate?</summary><p>That depends on your hair-loss stage, donor area and health. A doctor from our team confirms suitability at your clinic consultation.</p></details><details><summary>Does it hurt?</summary><p>The procedure is done under local anaesthesia. Most people feel some discomfort from the injections; your doctor will explain what to expect.</p></details><details><summary>How long is recovery?</summary><p>Most people return to desk work within a few days. Your doctor gives you a personal aftercare plan.</p></details>
-    <div class="more" id="more-faq"><details><summary>When will I see results?</summary><p>Growth is gradual. Early growth is usually seen after a few months, and the full result takes around a year. Results vary.</p></details><details><summary>What is Bio-FUE?</summary><p>AK Clinics' trademarked technique, developed by Dr Kapil Dua and Dr Aman Dua, based on FUE.</p></details><details><summary>Can women get a hair transplant?</summary><p>Some types of female hair loss can be treated with a transplant. A doctor assesses this first.</p></details><details><summary>What is the right age?</summary><p>Your doctor considers how stable your hair loss is before recommending a transplant.</p></details><details><summary>Where is the clinic?</summary><p>149, 10th Cross Rd, Indiranagar, Bengaluru 560038.</p></details></div>
+    <details><summary>How much does hair transplant cost in Bangalore?</summary><p>Hair transplant at AK Clinics starts from ₹60,000. The exact cost depends on your hair-loss stage, the number of grafts needed and the technique used (FUE or Bio-FUE) — share 3 scalp photos for a free estimate, with the final price confirmed at your clinic consultation.</p></details><details><summary>Is online hair transplant consultation free?</summary><p>Yes. A call or WhatsApp chat with our Patient Advisors, including a graft estimate from your photos, is free, while the doctor consultation is paid.</p></details><details><summary>Am I a good candidate for hair transplant?</summary><p>That depends on your hair-loss stage, donor area and health. A doctor from our team confirms suitability at your clinic consultation.</p></details><details><summary>Does hair transplant hurt?</summary><p>The procedure is done under local anaesthesia. Most people feel some discomfort from the injections, and AK Clinics reports a 99% no-swelling rate post-procedure. Your doctor will walk you through what to expect before and after.</p></details><details><summary>How long is hair transplant recovery time?</summary><p>Most people return to desk work within a few days. Your doctor gives you a personalised aftercare plan, with check-ins typically at Week 1 (scalp assessment, first wash), Month 1 (reviewing shock loss and post-care), Month 3 (first growth check) and Month 6 (density and hairline review).</p></details>
+    <div class="more" id="more-faq"><details><summary>When will I see hair transplant results?</summary><p>Growth is gradual — most patients see early regrowth from around Month 3, more visible density by Month 6, with the final result typically assessed between Month 9 and 12. Results vary by individual.</p></details><details><summary>What is Bio-FUE hair transplant technique?</summary><p>AK Clinics' trademarked technique, co-developed by Dr Kapil Dua and Dr Aman Dua, refining standard FUE. AK Clinics reports a 95% success rate and under 3% graft wastage with this technique.</p></details><details><summary>Can women get a hair transplant?</summary><p>Yes, depending on the pattern and stage of hair loss — some types respond well to a transplant, others don't. A doctor assesses your scalp and donor area first to confirm if you're a candidate.</p></details><details><summary>What is the right age for a hair transplant?</summary><p>There's no fixed age — your doctor looks at how stable your hair loss is, since transplanted hair is permanent but surrounding natural hair can keep thinning, before recommending the right time for surgery.</p></details><details><summary>Where is AK Clinics located in Bangalore?</summary><p>Our Bangalore clinic is in Indiranagar — 149, 10th Cross Rd, Indiranagar, Bengaluru 560038.</p></details><details><summary>Do you see patients from outside Bangalore city?</summary><p>Yes — we see patients from Koramangala, Whitefield, Electronic City, HSR Layout, Marathahalli and other nearby areas, as well as from Mysore. Start with a free online consultation and we'll help you plan your visit.</p></details></div>
     <p style="text-align:center;margin-top:12px"><button class="btn btn-ghost btn-sm" type="button" onclick="this.parentNode.remove();document.getElementById('more-faq').classList.add('show')">View more questions</button></p>
   </div>
 </section>
@@ -493,7 +493,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
 <section>
   <div class="wrap">
     <h2 class="sec" style="text-align:center">Visit Our Bangalore Clinic</h2>
-    <p class="sec-lead" style="text-align:center">Book your visit and our team will call you to confirm a time.</p>
+    <p class="sec-lead" style="text-align:center;margin-left:auto;margin-right:auto">Visit our AK Clinics hair transplant centre in Bangalore — our team will call to confirm your visit.</p>
     <div class="clinic2">
       <img src="/landing/hair-transplant/image/bangalore-indiranagar.webp" alt="AK Clinics, Indiranagar, Bangalore" loading="lazy" decoding="async">
       <div class="c2-body">
@@ -514,7 +514,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
 <section class="final">
   <div class="wrap">
     <h2 data-v="final">Start With a Free Consult with Our Hair Experts</h2>
-    <p>Share 3 scalp photos on WhatsApp. Our hair expert will call you the same day with your graft estimate.</p>
+    <p>Share 3 scalp photos on WhatsApp. Our Patient Advisors will call you the same day with your graft estimate.</p>
     <a class="btn btn-primary" href="#estimate">Get My Graft Estimate</a>
     <a class="btn btn-wa" href="https://wa.akclinics.com/AKC1285" target="_blank" rel="noopener">WhatsApp Your Photos</a>
     <small>Results vary from person to person.</small>
@@ -548,10 +548,10 @@ document.querySelectorAll('.vid').forEach(function(v){v.addEventListener('click'
 (function(){
   var lp=new URLSearchParams(location.search).get("lp");
   var V={
-   clinic:{sub:"Visit our Indiranagar clinic for a personalised plan built around your hair-loss stage and donor area.",treat:"Hair Transplant Treatments at Our Bangalore Clinic",doc:"Doctors at Our Bangalore Clinic",faq:"Common Questions About Our Bangalore Clinic",final:"Book Your Visit to Our Bangalore Clinic",move:["clinic"],faqFirst:"Where is the clinic?"},
-   doctor:{sub:"Your plan is made by an experienced hair transplant doctor from the team led by founders Dr Kapil Dua and Dr Aman Dua.",doc:"Meet Your Hair Transplant Doctors in Bangalore",treat:"Hair Transplant Surgery by Our Bangalore Surgeons",proc:"How Your Doctor Plans Your Transplant",faq:"Questions to Ask Your Hair Transplant Doctor",final:"Talk to Our Hair Experts Before You Meet the Doctor",move:["doc"],faqFirst:"Am I a suitable candidate?"},
-   cost:{sub:"Your cost depends on the grafts you need. Get a free graft estimate from your photos before you visit.",formh:"Get Your Free Graft & Cost Estimate",treat:"Hair Transplant Options and What Affects the Cost",plan:"What Decides Your Hair Transplant Cost",faq:"Hair Transplant Cost in Bangalore: Common Questions",final:"Get Your Graft Estimate Before You Visit",move:["plan"],faqFirst:"How much does a hair transplant cost in Bangalore?"},
-   best:{sub:"Compare doctors, technique, results and reviews before you choose. Here is what to look for.",treat:"Treatments Planned Around Your Hair Loss",doc:"Check Who Plans Your Transplant",res:"Check Real Patient Results",faq:"What to Ask Before Choosing a Clinic",final:"Talk to Our Hair Experts Before You Decide",move:["res","rev"],faqFirst:"What is Bio-FUE?"}
+   clinic:{sub:"Visit our Indiranagar clinic for a personalised plan built around your hair-loss stage and donor area.",treat:"Hair Transplant Treatments at Our Bangalore Clinic",doc:"Doctors at Our Bangalore Clinic",faq:"Common Questions About Our Bangalore Clinic",final:"Book Your Visit to Our Bangalore Clinic",move:["clinic"],faqFirst:"Where is AK Clinics located in Bangalore?"},
+   doctor:{sub:"Your plan is made by an experienced hair transplant doctor from the team led by founders Dr Kapil Dua and Dr Aman Dua.",doc:"Meet Your Hair Transplant Doctors in Bangalore",treat:"Hair Transplant Surgery by Our Bangalore Surgeons",proc:"How Your Doctor Plans Your Transplant",faq:"Questions to Ask Your Hair Transplant Doctor",final:"Talk to Our Hair Experts Before You Meet the Doctor",move:["doc"],faqFirst:"Am I a good candidate for hair transplant?"},
+   cost:{sub:"Your cost depends on the grafts you need. Get a free graft estimate from your photos before you visit.",formh:"Get Your Free Graft & Cost Estimate",treat:"Hair Transplant Options and What Affects the Cost",plan:"What Decides Your Hair Transplant Cost",faq:"Hair Transplant Cost in Bangalore: Common Questions",final:"Get Your Graft Estimate Before You Visit",move:["plan"],faqFirst:"How much does hair transplant cost in Bangalore?"},
+   best:{sub:"Compare doctors, technique, results and reviews before you choose. Here is what to look for.",treat:"Treatments Planned Around Your Hair Loss",doc:"Check Who Plans Your Transplant",res:"Check Real Patient Results",faq:"What to Ask Before Choosing a Clinic",final:"Talk to Our Hair Experts Before You Decide",move:["res","rev"],faqFirst:"What is Bio-FUE hair transplant technique?"}
   }[lp];
   if(!V)return;
   document.querySelectorAll("[data-v]").forEach(function(e){var k=e.getAttribute("data-v");if(V[k])e.textContent=V[k];});
