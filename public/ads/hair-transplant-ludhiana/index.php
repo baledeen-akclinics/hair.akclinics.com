@@ -222,6 +222,7 @@ details p{padding:0 16px 14px;color:var(--muted)}
 .more.show{display:block}
  .clinic2{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(20,33,61,.06);max-width:980px;margin:0 auto}
 .clinic2{align-items:stretch}.clinic2 img{width:100%;height:100%;max-height:320px;object-fit:cover;display:block}
+.clinic2[hidden]{display:none}
 .c2-body{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:8px}
 .c2-city{color:var(--orange);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .c2-body h3{color:var(--navy);font-size:22px}.c2-addr,.c2-rate{color:var(--muted);font-size:15px}
