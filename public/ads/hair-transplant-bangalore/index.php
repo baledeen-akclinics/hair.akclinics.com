@@ -493,7 +493,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
 <section>
   <div class="wrap">
     <h2 class="sec" style="text-align:center">Visit Our Bangalore Clinic</h2>
-    <p class="sec-lead" style="text-align:center">Book your visit and our team will call you to confirm a time.</p>
+    <p class="sec-lead" style="text-align:center;margin-left:auto;margin-right:auto">Visit our AK Clinics hair transplant centre in Bangalore — our team will call to confirm your visit.</p>
     <div class="clinic2">
       <img src="/landing/hair-transplant/image/bangalore-indiranagar.webp" alt="AK Clinics, Indiranagar, Bangalore" loading="lazy" decoding="async">
       <div class="c2-body">
