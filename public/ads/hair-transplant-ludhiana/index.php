@@ -306,7 +306,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
         <li>From ₹60,000 · final cost depends on grafts needed</li>
       </ul>
       <div class="offer">
-        <b>Free online consultation with our hair expert</b> – on call or WhatsApp. Share 3 scalp photos and get your graft estimate.
+        <b>Free online consultation with our Patient Advisors</b> – on call or WhatsApp. Share 3 scalp photos and get your graft estimate.
       </div>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#estimate">Get My Graft Estimate</a>
@@ -317,7 +317,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
 
     <form class="card-form" id="estimate" method="post" action="#" onsubmit="return submitForm(event)">
       <h2 data-v="formh">Get Your Graft Estimate</h2>
-      <p class="lead">Free online consultation with our hair expert.</p>
+      <p class="lead">Free online consultation with our Patient Advisors.</p>
       <input type="hidden" name="interest" id="interest" value="General">
       <input type="hidden" name="lp" id="lp-field" value="">
       <label for="name">Full name</label>
@@ -334,7 +334,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
         <input type="radio" name="stage" id="st0" value="not-sure"><label for="st0"><span class="q">?</span><span class="ns">Not sure</span></label>
       </div>
       <button class="btn btn-primary" type="submit">Get My Free Estimate</button>
-      <p class="form-note">Our hair expert will call you the same day (before 8 PM). Your details stay with AK Clinics.</p>
+      <p class="form-note">Our patient advisors may contact you via call, SMS, WhatsApp, or email regarding your enquiry.</p>
     </form>
   </div>
 </section>
