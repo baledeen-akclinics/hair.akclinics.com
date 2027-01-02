@@ -494,7 +494,7 @@ section .tqs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-
 <section>
   <div class="wrap">
     <h2 class="sec" style="text-align:center">Visit Our Ludhiana Clinics</h2>
-    <p class="sec-lead" style="text-align:center">Choose a branch and book your visit — our team will call you to confirm a time.</p>
+    <p class="sec-lead" style="text-align:center">Choose your nearest AK Clinics hair transplant centre in Ludhiana — our team will call to confirm your visit.</p>
     <div class="cl-pick" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px">
       <button type="button" class="cl-pill" data-target="ldh-sarabha" aria-pressed="true" style="font:inherit;font-weight:700;font-size:14px;padding:8px 18px;border-radius:999px;border:1px solid var(--orange);background:var(--orange);color:#fff;cursor:pointer">Sarabha Nagar</button>
       <button type="button" class="cl-pill" data-target="ldh-aggar" aria-pressed="false" style="font:inherit;font-weight:700;font-size:14px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer">Aggar Nagar</button>
